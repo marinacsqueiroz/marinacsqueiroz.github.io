@@ -1,33 +1,102 @@
 // All site copy lives here, in both languages, so updating the CV means
 // editing this file instead of hunting through components.
 
-export type Lang = "en" | "pt";
+export type Lang = "en" | "de";
 
-export interface Stat {
+export interface FactItem {
+  label: string;
+  value: string;
+}
+
+export interface ImpactItem {
   value: string;
   label: string;
 }
 
-export interface Role {
-  dates: string;
+export interface FocusItem {
   title: string;
-  bullets: string[];
+  body: string;
 }
 
-export interface Employer {
-  company: string;
-  location: string;
-  blurb?: string;
-  roles: Role[];
+export interface Agent {
+  name: string;
+  trigger: string;
+  does: string;
+  safe: string;
+  demoKey?: DemoKey;
 }
+
+export type DemoKind = "price" | "match";
+
+export interface PriceStep {
+  label: string;
+  detail: string;
+  price: string;
+}
+
+export interface MatchStep {
+  label: string;
+  detail: string;
+  verdict: string;
+  ok: boolean;
+  icon: "stock" | "genuine" | "wrong";
+}
+
+export interface Demo {
+  label: string;
+  badge: string;
+  title: string;
+  kind: DemoKind;
+  before: string;
+  beforeText: string;
+  after: string;
+  afterText: string;
+  toyName: string;
+  toyCond: string;
+  runLabel: string;
+  againLabel: string;
+  closeLabel: string;
+  checking: string;
+  steps: PriceStep[] | MatchStep[];
+  guardHeading: string;
+  guards: string[];
+  finalHeading: string;
+  finalPrice?: string;
+  finalBadge?: string;
+  finalExplain: string;
+}
+
+export type DemoKey = "pricing" | "itemReview" | "selfHealing" | "engineering";
+
+export interface PaperSection {
+  heading: string;
+  text?: string;
+  list?: string[];
+  badges?: string[];
+}
+
+export interface Paper {
+  title: string;
+  sections: PaperSection[];
+}
+
+export type ProjectCover = "thesis" | "hepatitis" | "ecommerce" | "forecast";
 
 export interface Project {
   title: string;
+  logo: string;
+  cover?: ProjectCover;
+  imgSrc?: "governance" | "marktzeit";
+  live?: string;
+  paperLabel?: string;
   description: string;
   badges: string[];
-  logo: "unb" | "google" | "orion";
-  pdf?: string;
+  paper?: Paper;
+  baseModel?: string;
   github?: string;
+  liveUrl?: string;
+  pdf?: string;
+  private?: boolean;
 }
 
 export interface SkillGroup {
@@ -36,7 +105,13 @@ export interface SkillGroup {
 }
 
 export interface SiteContent {
-  nav: { experience: string; projects: string; contact: string };
+  nav: { about: string; agents: string; projects: string; contact: string };
+  about: {
+    heading: string;
+    bio: string[];
+    focusLabel: string;
+    focus: FocusItem[];
+  };
   hero: {
     eyebrow: string;
     titleLine1: string;
@@ -45,10 +120,20 @@ export interface SiteContent {
     lede: string;
     roleTag: string;
     cta: { email: string; linkedin: string; github: string };
+    facts: { location: string; items: FactItem[] };
   };
-  impact: { heading: string; stats: Stat[] };
-  experience: { heading: string; intro: string; employers: Employer[]; more: string; less: string };
-  projects: { heading: string; intro: string; items: Project[]; viewPdf: string; openPdf: string; openGithub: string };
+  agents: { countLabel: string; heading: string; intro: string };
+  impact: { heading: string; items: ImpactItem[] };
+  projects: {
+    heading: string;
+    intro: string;
+    openPdf: string;
+    openPaper: string;
+    openGithub: string;
+    baseModel: string;
+    privateNote: string;
+    visitSite: string;
+  };
   stack: {
     heading: string;
     groups: SkillGroup[];
@@ -58,236 +143,653 @@ export interface SiteContent {
   footer: { heading: string; cta: string; location: string; rights: string };
 }
 
-const EMPLOYERS: Record<Lang, Employer[]> = {
+// ---------------------------------------------------------------- agents --
+
+const AGENTS: Record<Lang, Agent[]> = {
   en: [
     {
-      company: "ToysReloved",
-      location: "Berlin, Germany",
-      blurb: "Circular commerce company making toy resale more efficient through data, automation and AI.",
-      roles: [
-        {
-          dates: "Jan 2026 – Present",
-          title: "Data & Automation Engineer",
-          bullets: [
-            "First data hire: designed the company's Supabase (PostgreSQL) schema and a Bronze/Silver/Gold dbt project with a certified semantic layer, migrating data off Bubble and spreadsheets.",
-            "Built a production multi-agent workflow in LangGraph on Google Cloud Run that prices and classifies toys end to end — rebuilt from n8n to code, 50% faster with 30% better output quality.",
-            "Caught a silent failure where an aged-inventory metric ran clean but returned wrong numbers, traced it to an overwritable date field by reconciling against Shopify, and shipped the fix.",
-            "Runs daily-use Claude Code agents in production: pricing review, pre-publication item review, and a self-healing pipeline that traces Slack errors to root cause and opens a fix PR.",
-          ],
-        },
-      ],
+      name: "Pricing Review Agent",
+      trigger: "New or changed listing price",
+      does: "Reviews the AI-proposed price against market comps before it goes live.",
+      safe: "Only escalates to a human when its confidence is low — confidence is scored against internal rules, not a guess.",
+      demoKey: "pricing",
     },
     {
-      company: "MyraMorph",
-      location: "Remote, Brazil",
-      blurb: "Consultancy building solutions for more efficient, sustainable building infrastructure.",
-      roles: [
-        {
-          dates: "Aug 2025 – Jan 2026",
-          title: "Data Scientist and Engineer",
-          bullets: [
-            "Built and orchestrated data pipelines across heterogeneous sources, with validation checks and monitoring for reliable downstream analysis.",
-            "Developed classification, semantic-matching and anomaly-detection workflows using OpenAI and Hugging Face models.",
-            "Contributed to a ~70% improvement in data quality and AI readiness through better data structures and validation.",
-          ],
-        },
-      ],
+      name: "Item Review Agent",
+      trigger: "Before publication",
+      does: "Checks classification, condition and description quality on every new item.",
+      safe: "Flags and holds items that fail the checklist.",
+      demoKey: "itemReview",
     },
     {
-      company: "Grupo Orion",
-      location: "Brasília, Brazil",
-      blurb: "Cortex SaaS: an IoT and data analytics platform for building infrastructure.",
-      roles: [
-        {
-          dates: "May 2023 – Aug 2025",
-          title: "Technology Manager / Technical Data Lead",
-          bullets: [
-            "Redesigned a financial allocation process from 20 to 5 business days, letting leadership cut vacation-cover staffing costs by 47%.",
-            "Moved the company's spreadsheets into a database and automated the CEO's income statement, cutting the work from a week to 5 minutes.",
-            "Combined real-time access data with ML predictions to optimize a client's cleaning staff allocation — R$30,000/month saved, 70% better service quality.",
-          ],
-        },
-        {
-          dates: "Jul 2022 – May 2023",
-          title: "Junior Data Scientist",
-          bullets: [
-            "Built Python ETL pipelines integrating client platforms via REST APIs and web scraping into PostgreSQL on Azure, with automated validation.",
-            "Developed a GPT-powered analytics dashboard that answered stakeholder questions in natural language.",
-          ],
-        },
-        {
-          dates: "Feb 2022 – Jul 2022",
-          title: "Data Scientist Intern",
-          bullets: [
-            "Prepared and cleaned time-series datasets for AI forecasting with pandas, NumPy and SQL, reaching ~95% data quality for training.",
-          ],
-        },
-      ],
+      name: "Engineering Agent",
+      trigger: "New project, rules and features specified up front",
+      does: "Builds the project as a monorepo — database, then backend, then frontend, in order — broken into sprints and tasks.",
+      safe: "Each task runs through three agents: one that builds it, one that checks it matches spec, one that checks it's actually correct. Any failure gets fixed before moving on, and the full context of what was done and why is kept at the end.",
+      demoKey: "engineering",
+    },
+    {
+      name: "Self-Healing Fix Agent",
+      trigger: "User feedback — wrong ID or a bad photo crop",
+      does: "Re-runs the analysis on a stronger model (Opus), reads the relevant code, and patches whatever caused the miss.",
+      safe: "Tests the fix against real, already-approved data before opening a PR — and messages Marina with what happened, what changed, and the test results.",
+      demoKey: "selfHealing",
     },
   ],
-  pt: [
+  de: [
     {
-      company: "ToysReloved",
-      location: "Berlim, Alemanha",
-      blurb: "Empresa de comércio circular que torna a revenda de brinquedos mais eficiente com dados, automação e IA.",
-      roles: [
-        {
-          dates: "jan/2026 – atual",
-          title: "Data & Automation Engineer",
-          bullets: [
-            "Primeira contratação de dados da empresa: desenhou o schema no Supabase (PostgreSQL) e um projeto dbt em camadas Bronze/Silver/Gold com camada semântica certificada, migrando os dados do Bubble e de planilhas.",
-            "Construiu um fluxo multiagente em produção com LangGraph no Google Cloud Run que precifica e classifica brinquedos de ponta a ponta — reescrito de n8n para código, 50% mais rápido e 30% melhor em qualidade.",
-            "Encontrou uma falha silenciosa em que uma métrica de estoque envelhecido rodava sem erro mas retornava números errados; rastreou a um campo de data sobrescrevível reconciliando com o Shopify, e corrigiu.",
-            "Mantém agentes do Claude Code em uso diário em produção: revisão de preços, revisão de itens antes da publicação, e um pipeline autocorretivo que rastreia erros no Slack até a causa raiz e abre um PR com a correção.",
-          ],
-        },
-      ],
+      name: "Preisprüfungs-Agent",
+      trigger: "Neuer oder geänderter Angebotspreis",
+      does: "Prüft den von der KI vorgeschlagenen Preis gegen Marktvergleiche, bevor er live geht.",
+      safe: "Eskaliert nur an einen Menschen, wenn die Konfidenz niedrig ist — die Konfidenz wird anhand interner Regeln berechnet, nicht geraten.",
+      demoKey: "pricing",
     },
     {
-      company: "MyraMorph",
-      location: "Remoto, Brasil",
-      blurb: "Consultoria de soluções para infraestrutura predial mais eficiente e sustentável.",
-      roles: [
-        {
-          dates: "ago/2025 – jan/2026",
-          title: "Data Scientist and Engineer",
-          bullets: [
-            "Construiu e orquestrou pipelines de dados entre fontes heterogêneas, com validações e monitoramento para análises confiáveis.",
-            "Desenvolveu fluxos de classificação, correspondência semântica e detecção de anomalias com modelos da OpenAI e Hugging Face.",
-            "Contribuiu para uma melhoria de ~70% na qualidade dos dados e na prontidão para IA.",
-          ],
-        },
-      ],
+      name: "Artikelprüfungs-Agent",
+      trigger: "Vor Veröffentlichung",
+      does: "Prüft Klassifizierung, Zustand und Beschreibungsqualität jedes neuen Artikels.",
+      safe: "Markiert und hält Artikel zurück, die die Checkliste nicht bestehen.",
+      demoKey: "itemReview",
     },
     {
-      company: "Grupo Orion",
-      location: "Brasília, Brasil",
-      blurb: "Cortex SaaS: plataforma de IoT e análise de dados para infraestrutura predial.",
-      roles: [
-        {
-          dates: "mai/2023 – ago/2025",
-          title: "Technology Manager / Technical Data Lead",
-          bullets: [
-            "Redesenhou um processo de rateio financeiro de 20 para 5 dias úteis, permitindo à liderança cortar 47% dos custos de cobertura de férias.",
-            "Migrou as planilhas financeiras da empresa para um banco de dados e automatizou o DRE do CEO, reduzindo o trabalho de uma semana para 5 minutos.",
-            "Combinou dados de acesso em tempo real com previsões de ML para otimizar a escala de limpeza de um cliente — R$30 mil/mês economizados, 70% de melhoria na qualidade do serviço.",
-          ],
-        },
-        {
-          dates: "jul/2022 – mai/2023",
-          title: "Junior Data Scientist",
-          bullets: [
-            "Construiu pipelines de ETL em Python integrando plataformas de clientes via APIs REST e web scraping até o PostgreSQL no Azure, com validação automatizada.",
-            "Desenvolveu um dashboard analítico com GPT que respondia perguntas de stakeholders em linguagem natural.",
-          ],
-        },
-        {
-          dates: "fev/2022 – jul/2022",
-          title: "Data Scientist Intern",
-          bullets: [
-            "Preparou e limpou dados de séries temporais para previsão com pandas, NumPy e SQL, alcançando ~95% de qualidade para treinamento.",
-          ],
-        },
-      ],
+      name: "Engineering-Agent",
+      trigger: "Neues Projekt, Regeln und Features vorab definiert",
+      does: "Baut das Projekt als Monorepo — Datenbank, dann Backend, dann Frontend, in dieser Reihenfolge — aufgeteilt in Sprints und Tasks.",
+      safe: "Jede Task durchläuft drei Agenten: einer baut sie, einer prüft, ob sie der Spezifikation entspricht, einer prüft, ob sie wirklich korrekt ist. Jeder Fehler wird behoben, bevor es weitergeht, und der volle Kontext von dem, was getan wurde und warum, wird am Ende gespeichert.",
+      demoKey: "engineering",
+    },
+    {
+      name: "Selbstheilender Fix-Agent",
+      trigger: "Nutzer-Feedback — falsche ID oder schlechter Fotozuschnitt",
+      does: "Führt die Analyse erneut auf einem stärkeren Modell (Opus) aus, liest den relevanten Code und behebt die Ursache.",
+      safe: "Testet den Fix gegen echte, bereits genehmigte Daten, bevor ein PR geöffnet wird — und schickt Marina eine Nachricht mit dem, was passiert ist, was sich geändert hat, und den Testergebnissen.",
+      demoKey: "selfHealing",
     },
   ],
+};
+
+// ----------------------------------------------------------------- demos --
+
+const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
+  en: {
+    pricing: {
+      label: "Try me",
+      badge: "DEMO · mocked data, for illustration",
+      title: "Pricing Review Agent",
+      kind: "price",
+      before: "Before",
+      beforeText: "the model only ever saw the item's photo. No market data, no history, no rules — just a guess from an image.",
+      after: "Now",
+      afterText: "an LLM agent checks live marketplace data against internal pricing rules before it suggests a price, with guardrails against hallucinated numbers and marketplace bias.",
+      toyName: "Vintage robot action figure, 1978",
+      toyCond: "Condition: good · original box included",
+      runLabel: "Run the agent",
+      againLabel: "Run again",
+      closeLabel: "Close",
+      checking: "Checking marketplaces…",
+      steps: [
+        { label: "Amazon", detail: "3 active listings (asking price)", price: "$24.99 avg" },
+        { label: "eBay", detail: "14 completed sales, last 30 days", price: "$17.40 avg" },
+        { label: "Etsy", detail: "2 active listings (asking price)", price: "$21.00 avg" },
+      ],
+      guardHeading: "Guardrails applied",
+      guards: [
+        "Weighs confirmed sales over asking price — Amazon's 3 listings haven't sold; eBay's 14 have.",
+        "Scores its own confidence against internal rules (source agreement, sample size, price spread) and only escalates to a human when that confidence is low.",
+      ],
+      finalHeading: "Final price",
+      finalPrice: "$18.50",
+      finalExplain: "Anchored to eBay's sold range — the only confirmed demand — nudged up slightly for excellent condition and the original box. Not Amazon's higher asking price: too few listings to trust, and it ignores what eBay's actual sales say. Confidence: 92% (threshold: 70%) — publishes on its own, no human needed this time.",
+    },
+    itemReview: {
+      label: "Try me",
+      badge: "DEMO · mocked data, for illustration",
+      title: "Item Review Agent",
+      kind: "match",
+      before: "Before",
+      beforeText: "a seller's photo went live as submitted — stock images, wrong color variants, even photos of a different item slipped through untouched.",
+      after: "Now",
+      afterText: "an agent compares every submitted photo against identifying details already on file for this item, before anything can publish.",
+      toyName: "Listing under review: robot action figure",
+      toyCond: "3 candidate photos submitted by the seller",
+      runLabel: "Run the agent",
+      againLabel: "Run again",
+      closeLabel: "Close",
+      checking: "Comparing photos…",
+      steps: [
+        { label: "Photo 1", detail: "Pristine lighting, zero wear — matches the manufacturer's stock catalog image pixel for pixel.", verdict: "Stock photo", ok: false, icon: "stock" },
+        { label: "Photo 2", detail: "Shows the same scuff mark and paint chip already on file for this item from a prior inspection.", verdict: "Genuine match", ok: true, icon: "genuine" },
+        { label: "Photo 3", detail: "Same model, but the wrong color variant — not the item actually in hand.", verdict: "Wrong item", ok: false, icon: "wrong" },
+      ],
+      guardHeading: "Guardrails applied",
+      guards: [
+        "Never defaults to the clearest or best-lit photo — a sharp stock image looks more convincing than a real one, and that's exactly the trap.",
+      ],
+      finalHeading: "Verdict",
+      finalBadge: "Photo 2 is the real item",
+      finalExplain: "Only Photo 2 matches identifying details already on file — the scuff mark and paint chip. Photo 1 is a clean stock image; Photo 3 shows the wrong color variant. Both get flagged instead of published.",
+    },
+    selfHealing: {
+      label: "Try me",
+      badge: "DEMO · mocked data, for illustration",
+      title: "Self-Healing Fix Agent",
+      kind: "price",
+      before: "Before",
+      beforeText: "a wrong identification or a bad photo crop just sat there until someone noticed — fixing it meant finding the file, guessing at a prompt change, and hoping nothing else broke.",
+      after: "Now",
+      afterText: "user feedback triggers an agent that re-diagnoses the miss on a stronger model, patches the code, and proves the fix on real approved data before anyone sees a PR.",
+      toyName: 'Feedback on item #4821: "wrong toy identified"',
+      toyCond: "Reported by: warehouse scan · photo had heavy glare",
+      runLabel: "Run the agent",
+      againLabel: "Run again",
+      closeLabel: "Close",
+      checking: "Diagnosing and patching…",
+      steps: [
+        { label: "Re-run on Opus", detail: "Same photo, stronger model — catches what the production model missed.", price: "1984 Transformers figure" },
+        { label: "Read the code", detail: "Pulls the identification module's current crop logic and prompt.", price: "crop_module.py" },
+        { label: "Patch & test", detail: "Adjusts the crop prompt, replays it against 40 already-approved listings.", price: "97% match (was 82%)" },
+      ],
+      guardHeading: "Guardrail applied",
+      guards: [
+        "Only ships if the patch scores higher on every already-approved case — never just the one that got reported.",
+      ],
+      finalHeading: "Outcome",
+      finalBadge: "PR opened — awaiting review",
+      finalExplain: "Message to Marina: item #4821 was misidentified because of glare on the box. Re-ran it on Opus, patched the crop prompt, tested against 40 approved listings (97% match, up from 82%), and opened PR #212 for review.",
+    },
+    engineering: {
+      label: "Try me",
+      badge: "DEMO · mocked data, for illustration",
+      title: "Engineering Agent",
+      kind: "price",
+      before: "Before",
+      beforeText: "a new project meant writing every piece by hand, in whatever order came to mind, with no record of why a decision was made once the chat scrolled away.",
+      after: "Now",
+      afterText: "I specify the rules and features up front, and the agent builds the monorepo in order — database, backend, then frontend — sprint by sprint, task by task.",
+      toyName: 'New project: "Client Portal" (DB + API + Web, one monorepo)',
+      toyCond: "Rules & features specified up front · 3 sprints planned",
+      runLabel: "Start the project",
+      againLabel: "Run again",
+      closeLabel: "Close",
+      checking: "Running sprints…",
+      steps: [
+        { label: "Sprint 1 — Database", detail: "Builder writes the schema and migrations. Spec-checker confirms it matches the brief. Correctness-checker catches a missing unique index on email — fixed before Sprint 2.", price: "6 tasks · 1 self-correction" },
+        { label: "Sprint 2 — Backend", detail: "API endpoints built against the finished schema, same build → spec-check → correctness-check loop on every task.", price: "9 tasks · 0 corrections" },
+        { label: "Sprint 3 — Frontend", detail: "UI built against the finished API, screen by screen.", price: "11 tasks · 2 self-corrections" },
+      ],
+      guardHeading: "Guardrail applied",
+      guards: [
+        "Every task runs through three separate agents — one that builds it, one that checks it matches the spec, one that checks it's actually correct — and a failure at either check sends it back before the next task starts.",
+      ],
+      finalHeading: "Outcome",
+      finalBadge: "Project scaffolded — context saved",
+      finalExplain: "26 tasks across 3 sprints, built in order: database, then backend, then frontend. 3 of them needed a self-correction loop before passing both checks. The full record of what was built and why is saved at the end — for the next sprint, and for me.",
+    },
+  },
+  de: {
+    pricing: {
+      label: "Testen",
+      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
+      title: "Preisprüfungs-Agent",
+      kind: "price",
+      before: "Vorher",
+      beforeText: "das Modell sah nur das Foto des Artikels. Keine Marktdaten, keine Historie, keine Regel — nur ein Rateversuch anhand eines Bildes.",
+      after: "Jetzt",
+      afterText: "ein LLM-Agent prüft Live-Marktdaten gegen interne Preisregeln, bevor er einen Preis vorschlägt, mit Guardrails gegen halluzinierte Zahlen und Marktplatz-Verzerrungen.",
+      toyName: "Vintage-Roboterfigur, 1978",
+      toyCond: "Zustand: gut · Originalverpackung inklusive",
+      runLabel: "Agent ausführen",
+      againLabel: "Erneut ausführen",
+      closeLabel: "Schließen",
+      checking: "Marktplätze werden geprüft…",
+      steps: [
+        { label: "Amazon", detail: "3 aktive Angebote (Angebotspreis)", price: "24,99 $ Ø" },
+        { label: "eBay", detail: "14 abgeschlossene Verkäufe, letzte 30 Tage", price: "17,40 $ Ø" },
+        { label: "Etsy", detail: "2 aktive Angebote (Angebotspreis)", price: "21,00 $ Ø" },
+      ],
+      guardHeading: "Angewendete Guardrails",
+      guards: [
+        "Gewichtet bestätigte Verkäufe stärker als Angebotspreise — Amazons 3 Angebote wurden nicht verkauft; eBays 14 schon.",
+        "Bewertet die eigene Konfidenz anhand interner Regeln (Quellenübereinstimmung, Stichprobengröße, Preisstreuung) und eskaliert nur dann an einen Menschen, wenn diese Konfidenz niedrig ist.",
+      ],
+      finalHeading: "Endpreis",
+      finalPrice: "18,50 $",
+      finalExplain: "Verankert an eBays verkaufter Preisspanne — der einzigen bestätigten Nachfrage — leicht nach oben angepasst für den ausgezeichneten Zustand und die Originalverpackung. Nicht Amazons höherer Angebotspreis: zu wenige Angebote, um ihm zu vertrauen, und er ignoriert, was eBays tatsächliche Verkäufe zeigen. Konfidenz: 92 % (Schwelle: 70 %) — veröffentlicht sich diesmal selbst, kein Mensch nötig.",
+    },
+    itemReview: {
+      label: "Testen",
+      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
+      title: "Artikelprüfungs-Agent",
+      kind: "match",
+      before: "Vorher",
+      beforeText: "das Foto eines Verkäufers ging so online, wie es eingereicht wurde — Stockfotos, falsche Farbvarianten, sogar Fotos eines anderen Artikels rutschten unbemerkt durch.",
+      after: "Jetzt",
+      afterText: "ein Agent vergleicht jedes eingereichte Foto mit bereits hinterlegten Erkennungsmerkmalen dieses Artikels, bevor irgendetwas veröffentlicht werden kann.",
+      toyName: "Angebot in Prüfung: Roboterfigur",
+      toyCond: "3 Kandidatenfotos vom Verkäufer eingereicht",
+      runLabel: "Agent ausführen",
+      againLabel: "Erneut ausführen",
+      closeLabel: "Schließen",
+      checking: "Fotos werden verglichen…",
+      steps: [
+        { label: "Foto 1", detail: "Makelloses Licht, kein Verschleiß — stimmt pixelgenau mit dem Katalogbild des Herstellers überein.", verdict: "Stockfoto", ok: false, icon: "stock" },
+        { label: "Foto 2", detail: "Zeigt denselben Kratzer und Lackabplatzer, die für diesen Artikel bereits bei einer früheren Prüfung erfasst wurden.", verdict: "Echte Übereinstimmung", ok: true, icon: "genuine" },
+        { label: "Foto 3", detail: "Gleiches Modell, aber die falsche Farbvariante — nicht der Artikel, der tatsächlich vorliegt.", verdict: "Falscher Artikel", ok: false, icon: "wrong" },
+      ],
+      guardHeading: "Angewendete Guardrails",
+      guards: [
+        "Wählt nie standardmäßig das schärfste oder am besten beleuchtete Foto — ein scharfes Stockbild wirkt überzeugender als ein echtes, und genau das ist die Falle.",
+      ],
+      finalHeading: "Urteil",
+      finalBadge: "Foto 2 ist der echte Artikel",
+      finalExplain: "Nur Foto 2 stimmt mit den bereits hinterlegten Erkennungsmerkmalen überein — dem Kratzer und dem Lackabplatzer. Foto 1 ist ein sauberes Stockbild; Foto 3 zeigt die falsche Farbvariante. Beide werden markiert statt veröffentlicht.",
+    },
+    selfHealing: {
+      label: "Testen",
+      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
+      title: "Selbstheilender Fix-Agent",
+      kind: "price",
+      before: "Vorher",
+      beforeText: "eine falsche Identifizierung oder ein schlechter Fotozuschnitt blieb einfach liegen, bis es jemand bemerkte — die Behebung bedeutete, die Datei zu finden, eine Prompt-Änderung zu erraten und zu hoffen, dass nichts anderes kaputtging.",
+      after: "Jetzt",
+      afterText: "Nutzer-Feedback löst einen Agenten aus, der den Fehler auf einem stärkeren Modell neu diagnostiziert, den Code patcht und den Fix an echten, genehmigten Daten belegt, bevor irgendjemand einen PR sieht.",
+      toyName: 'Feedback zu Artikel #4821: "falsches Spielzeug identifiziert"',
+      toyCond: "Gemeldet von: Lagerscan · Foto hatte starke Reflexion",
+      runLabel: "Agent ausführen",
+      againLabel: "Erneut ausführen",
+      closeLabel: "Schließen",
+      checking: "Diagnose und Patch laufen…",
+      steps: [
+        { label: "Erneut auf Opus", detail: "Gleiches Foto, stärkeres Modell — erkennt, was das Produktionsmodell übersehen hat.", price: "Transformers-Figur von 1984" },
+        { label: "Code lesen", detail: "Ruft die aktuelle Zuschnittslogik und den Prompt des Identifizierungsmoduls ab.", price: "crop_module.py" },
+        { label: "Patchen & testen", detail: "Passt den Zuschnitt-Prompt an, testet erneut gegen 40 bereits genehmigte Angebote.", price: "97 % Trefferquote (vorher 82 %)" },
+      ],
+      guardHeading: "Angewendeter Guardrail",
+      guards: [
+        "Geht nur live, wenn der Patch bei jedem bereits genehmigten Fall besser abschneidet — nie nur bei dem gemeldeten Fall.",
+      ],
+      finalHeading: "Ergebnis",
+      finalBadge: "PR geöffnet — Review ausstehend",
+      finalExplain: "Nachricht an Marina: Artikel #4821 wurde wegen Reflexion auf der Verpackung falsch identifiziert. Erneut auf Opus ausgeführt, den Zuschnitt-Prompt gepatcht, gegen 40 genehmigte Angebote getestet (97 % Trefferquote, vorher 82 %), und PR #212 zur Review geöffnet.",
+    },
+    engineering: {
+      label: "Testen",
+      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
+      title: "Engineering-Agent",
+      kind: "price",
+      before: "Vorher",
+      beforeText: "ein neues Projekt bedeutete, jedes Teil von Hand zu schreiben, in welcher Reihenfolge auch immer einem gerade einfiel, ohne Aufzeichnung, warum eine Entscheidung getroffen wurde, sobald der Chat weitergescrollt war.",
+      after: "Jetzt",
+      afterText: "ich lege die Regeln und Features vorab fest, und der Agent baut das Monorepo in Reihenfolge — Datenbank, Backend, dann Frontend — Sprint für Sprint, Task für Task.",
+      toyName: 'Neues Projekt: "Client Portal" (DB + API + Web, ein Monorepo)',
+      toyCond: "Regeln & Features vorab festgelegt · 3 Sprints geplant",
+      runLabel: "Projekt starten",
+      againLabel: "Erneut ausführen",
+      closeLabel: "Schließen",
+      checking: "Sprints laufen…",
+      steps: [
+        { label: "Sprint 1 — Datenbank", detail: "Der Builder schreibt das Schema und die Migrations. Der Spec-Checker bestätigt, dass es dem Briefing entspricht. Der Korrektheits-Checker findet einen fehlenden eindeutigen Index auf E-Mail — behoben vor Sprint 2.", price: "6 Tasks · 1 Selbstkorrektur" },
+        { label: "Sprint 2 — Backend", detail: "API-Endpunkte gegen das fertige Schema gebaut, derselbe Build → Spec-Check → Korrektheits-Check-Loop bei jeder Task.", price: "9 Tasks · 0 Korrekturen" },
+        { label: "Sprint 3 — Frontend", detail: "UI gegen die fertige API gebaut, Bildschirm für Bildschirm.", price: "11 Tasks · 2 Selbstkorrekturen" },
+      ],
+      guardHeading: "Angewendeter Guardrail",
+      guards: [
+        "Jede Task durchläuft drei getrennte Agenten — einer baut sie, einer prüft, ob sie der Spezifikation entspricht, einer prüft, ob sie wirklich korrekt ist — und ein Fehler bei einer der beiden Prüfungen schickt sie zurück, bevor die nächste Task beginnt.",
+      ],
+      finalHeading: "Ergebnis",
+      finalBadge: "Projekt aufgesetzt — Kontext gespeichert",
+      finalExplain: "26 Tasks über 3 Sprints, in Reihenfolge gebaut: Datenbank, dann Backend, dann Frontend. 3 davon brauchten einen Selbstkorrektur-Loop, bevor sie beide Prüfungen bestanden. Die vollständige Aufzeichnung von dem, was gebaut wurde und warum, wird am Ende gespeichert — für den nächsten Sprint, und für mich.",
+    },
+  },
+};
+
+// -------------------------------------------------------------- projects --
+
+const THESIS_PAPER: Paper = {
+  title: "Evaluating gender and race biases in automatic facial recognition using deep learning models",
+  sections: [
+    {
+      heading: "Abstract",
+      text: "Detection and facial recognition models are already a reality nowadays, but there are reservations about their use. Among these caveats is the low accuracy of recognition and identification of faces of different races and genders, identified as a possible bias in automatic facial recognition. This work proposes using the main models and libraries trained for facial recognition to demonstrate and look for an explanation for the possible existence of these biases. Using facial detector models to identify different races in both genders, the result had the worst performance for the Indian race, the female gender, and the grouping of Black women, Indian women and Indian men. In the facial recognition process, each essential facial feature (mouth, right eye, left eye and nose) was covered in turn to evaluate its influence on the groups with the worst detection performance. In all race and gender groupings, covering the nose reduced accuracy in facial recognition, a general result that could not be used to analyze bias in any one specific class. The studies carried out on how and when the models were trained point to unbalanced, low-diversity training databases as one of the main factors reducing accuracy for these groups.",
+    },
+    {
+      heading: "Conclusion",
+      text: "This work set out to evaluate the influence of gender and race bias using facial recognition techniques, first by comparing detector performance for individual identification, then by testing recognition accuracy for each race/gender grouping by covering key facial features. Bias was detected in every grouping tested: for the Indian race, classification error exceeded 50% across all detectors; for gender, women had an error rate far worse than men across detectors; and for combined race-and-gender groups, Black and Indian women and Indian men all showed error rates above 50%. Face classification is a hard task even for humans, and no system reaches a 0% error rate, but error rates should be similar across races and genders, which was not the case here. Covering facial features revealed no single feature with outsized influence on error for the biased groups, though covering the nose reduced accuracy across all groupings, a general effect rather than one specific to a biased class, which matches prior findings that the central region of the face carries the most weight in model decisions. Crucially, none of the detectors or models evaluated were trained on a dataset balanced across gender and race, so none have full knowledge of every race and gender. No model is built with the intent to cause bias, but machine learning can still produce poor results for situations it wasn't trained on. Future work includes training on deliberately unbalanced datasets for other races to confirm this pattern, building a properly labeled and balanced dataset for race, identity and gender, and extending this bias analysis to datasets of people undergoing gender transition.",
+    },
+  ],
+};
+
+const THESIS_PAPER_DE: Paper = {
+  title: "Evaluating gender and race biases in automatic facial recognition using deep learning models",
+  sections: THESIS_PAPER.sections,
 };
 
 const PROJECTS: Record<Lang, Project[]> = {
   en: [
     {
       title: "Bachelor's Thesis",
-      description:
-        "Evaluating gender and race biases in automatic facial recognition, using deep learning models (MTCNN, DLIB, RetinaFace, FaceNet, VGG-Face) and statistical methods including Bayesian inference and confusion matrices.",
+      logo: "UnB",
+      cover: "thesis",
+      description: "Evaluating gender and race biases in automatic facial recognition, using deep learning models (MTCNN, DLIB, RetinaFace, FaceNet, VGG-Face) and statistical methods including Bayesian inference and confusion matrices. Built on the models and code base of DeepFace.",
       badges: ["Python", "Deep Learning", "Face Recognition", "Bayesian Inference"],
-      logo: "unb",
-      pdf: "https://drive.google.com/file/d/1UtUj4WKvnZO1hprYyg7CIQxG3R2u0w3e/preview",
+      paper: THESIS_PAPER,
+      baseModel: "https://github.com/serengil/deepface",
     },
     {
-      title: "Capstone Project — Google",
-      description:
-        "Bike-share analytics to convert casual riders into annual members, using behavior patterns and engagement metrics.",
-      badges: ["Python", "Pandas", "Data Viz"],
-      logo: "google",
-      pdf: "https://drive.google.com/file/d/17KlHx4Rxe77Tt4yrg192HytM8Gb4s4KW/preview",
-      github: "https://github.com/marinacsqueiroz/CyclistAnalysis",
+      title: "Water Consumption Forecasting (IoT)",
+      logo: "GO",
+      cover: "forecast",
+      live: "In production",
+      paperLabel: "See details ↗",
+      description: "Hourly water consumption forecasting for IoT smart meters, built and running in production across 1,000+ device-metric series.",
+      badges: ["Python", "PyTorch", "fastai", "Time Series", "IoT"],
+      github: "https://github.com/marinacsqueiroz/forecasting",
+      paper: {
+        title: "Water Consumption Forecasting (IoT)",
+        sections: [
+          {
+            heading: "What I built",
+            list: [
+              "A pipeline that converts noisy, cumulative meter readings into hourly consumption, handling field failures like stuck sensors, counter resets and spikes.",
+              "A tabular neural network (fastai/PyTorch) trained per meter, with calendar and holiday features.",
+              "Automatic loss-function selection (MAE, MSE, Huber) per meter, picking the best fit for each device.",
+              "60-day forecasts with quality monitored at hourly, daily and weekly granularity.",
+              "Built and running in production across 1,000+ device-metric series.",
+            ],
+          },
+          { heading: "Stack", badges: ["Python", "PyTorch", "fastai", "Time Series", "IoT"] },
+        ],
+      },
     },
     {
-      title: "Predictive Algorithms",
-      description:
-        "Forecasting building metrics (energy, water, maintenance) with ~85% accuracy to optimize resources and operations.",
-      badges: ["Time Series", "FastAI", "scikit-learn", "Flask"],
-      logo: "orion",
-      pdf: "https://drive.google.com/file/d/1OCbpqZkQnJCHn_TDaaet8ueiCR6iKAqN/preview",
+      title: "Hepatitis Survival Prediction",
+      logo: "HS",
+      cover: "hepatitis",
+      description: "Classification model predicting hepatitis patient survival from 19 clinical variables. Compared Decision Tree and Random Forest (scikit-learn), tuned with GridSearchCV and repeated stratified cross-validation — Random Forest reached 0.88 ROC AUC, with prothrombin time as the most predictive variable.",
+      badges: ["Python", "scikit-learn", "Random Forest", "GridSearchCV", "Classification"],
+      github: "https://github.com/marinacsqueiroz/DataAnalysisWithTree",
+    },
+    {
+      title: "Claude Skill Governance",
+      logo: "CS",
+      imgSrc: "governance",
+      description: "Governance for team Claude Skills: every skill has a declared owner, a tamper-proof CI guard blocks PRs that touch someone else's skill, and valid same-owner PRs auto-merge without waiting on review. Three meta-skills let Claude itself create, edit and import skills, from idea to PR.",
+      badges: ["Claude Skills", "GitHub Actions", "PowerShell", "Python", "CI/CD"],
+      github: "https://github.com/marinacsqueiroz/claude-skills",
+    },
+    {
+      title: "E-commerce Data Platform",
+      logo: "DP",
+      cover: "ecommerce",
+      private: true,
+      paperLabel: "See details ↗",
+      description: "A medallion architecture built from scratch for a second-hand e-commerce platform, from ingestion to tested, orchestrated transformations.",
+      badges: ["dbt", "Supabase Postgres", "Dagster", "Airbyte", "Deno/TypeScript", "Python"],
+      paper: {
+        title: "E-commerce Data Platform",
+        sections: [
+          {
+            heading: "What I built",
+            list: [
+              "Designed and implemented a medallion architecture from scratch for a second-hand e-commerce platform.",
+              "Built 18 serverless functions (Deno/TypeScript) for incremental ingestion from multiple sources.",
+              "Implemented dbt models with automated data quality tests (not_null, unique, expression_is_true) and Slack alerts on failures.",
+              "Set up orchestration with Dagster, integrating Airbyte CDC ingestion with the dbt transformations.",
+            ],
+          },
+          { heading: "Stack", badges: ["dbt", "Supabase Postgres", "Dagster", "Airbyte", "Deno/TypeScript", "Python"] },
+        ],
+      },
+    },
+    {
+      title: "Marktzeit",
+      logo: "MK",
+      imgSrc: "marktzeit",
+      live: "Live",
+      paperLabel: "See details ↗",
+      description: "A trilingual app for German Christmas markets (filters, map, itinerary lists, invites, reviews and calendar), built with Claude Code as the development agent, following a sprint board in Notion. Each task had 3 stages — build, validate, test as PM/PO — where the agent verified the full flow end to end and I did a final double-check on the live site.",
+      badges: ["Next.js", "TypeScript", "Supabase", "Tailwind", "Playwright", "Vercel"],
+      liveUrl: "https://christmas-market-pi.vercel.app",
+      github: "https://github.com/marinacsqueiroz/christmas-market",
+      paper: {
+        title: "Marktzeit — German Christmas markets, built by an AI agent",
+        sections: [
+          {
+            heading: "What it is",
+            text: 'Marktzeit is a web app to discover, plan and share visits to Christmas markets across Germany. You can filter by state, city and date, see markets on a map, save favorites, build "want to go" lists with a day-by-day itinerary, invite friends, leave reviews, and export the itinerary to Google Calendar. The site is in Portuguese, English and German, with light and dark themes. It was built by Claude Code as a development agent — it wrote the code, ran the tests, and checked every flow like a real user — while I acted as PM/PO: defining scope, doing a second check on the published site, and deciding what shipped. Work was organized on a sprint board in Notion.',
+          },
+          {
+            heading: "How the process worked",
+            list: [
+              "The Notion board was the source of truth. Every feature was a task with 3 sub-tasks in the same order: 🔨 Build (the agent implements it), ✅ Output validation (the checklist becomes executable checks against Postgres, the browser and the real database), and 🧪 PM/PO test (a business scenario with characters — the agent runs it first, like a real user, and logs the result honestly in Notion).",
+              "Reusable skills for each stage (build-task, validate-output, pmpo-test) told the agent how to build, validate and test every task, including rules learned along the way — RLS always on, explicit GRANTs, no secret keys on the frontend, migrations in order.",
+              "Short, verifiable cycles: the agent updated status in Notion, made small commits, opened a PR only when asked, and ran CI on every change. Deploys went out by PR and merge, published on Vercel.",
+              'A final human double-check: after the agent verified the flow end to end, I repeated the same flow on the published site — catching what an automated environment can\'t see, like the actual map rendering, the WhatsApp link preview, the email landing in the inbox, and real phone use. A task only moved from "In Review" to "Done" after that. This double-check caught real issues the same day: a clipped date field, a cropped WhatsApp preview image, and a request to see the itinerary by week, month and year.',
+            ],
+          },
+          {
+            heading: "What shipped (6 sprints)",
+            list: [
+              "Supabase (Postgres) database with row-level security (RLS), API functions and invites; notification emails via Edge Functions.",
+              "Next.js (React, Tailwind) frontend in Portuguese, English and German, with light/dark theme, a Christmas look and accessibility built in.",
+              "Login, profile and account deletion; catalog search and listing with URL-driven filters — also built and validated by the agent; market detail pages with Berlin time, map and Open Graph previews.",
+              "Interactive map with clustering; favorites; lists with a day-by-day itinerary and week/month/year calendar views.",
+              "Sharing with roles (owner, editor, viewer); public and private reviews; .ics feed and Google Calendar export.",
+            ],
+          },
+          {
+            heading: "Quality & testing",
+            list: [
+              "101 unit tests and database checks with RLS on every sprint.",
+              "14 end-to-end Playwright suites (about 1,500 checks per run, 3 consecutive runs with no failures), with accessibility audits (axe) on 20 routes in both themes, and a 100 Lighthouse accessibility score.",
+              "CI on GitHub Actions: types, tests, build and database validation against a temporary Postgres instance.",
+              "When a test fails, the report keeps a screenshot, the screen's text and a Playwright trace.",
+            ],
+          },
+          {
+            heading: "What I learned",
+            text: "An AI agent does more with process than with loose prompts. What made the difference was the task board with mandatory validation, automated tests on every delivery, and honesty about what couldn't be verified. Splitting roles helped too: the agent runs the full, repeatable check, and the person does one final, focused double-check on what only shows up in the real product — so the person doesn't have to find the problems, just confirm the flow works the way they want.",
+          },
+          { heading: "Stack", badges: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Postgres", "RLS", "Edge Functions", "Vercel", "Playwright", "Vitest", "GitHub Actions", "Notion", "Claude Code"] },
+        ],
+      },
     },
   ],
-  pt: [
+  de: [
     {
-      title: "Trabalho de Conclusão de Curso",
-      description:
-        "Avaliação de viés de gênero e raça no reconhecimento facial automático, com modelos de deep learning (MTCNN, DLIB, RetinaFace, FaceNet, VGG-Face) e métodos estatísticos como inferência bayesiana e matrizes de confusão.",
-      badges: ["Python", "Deep Learning", "Reconhecimento Facial", "Inferência Bayesiana"],
-      logo: "unb",
-      pdf: "https://drive.google.com/file/d/1UtUj4WKvnZO1hprYyg7CIQxG3R2u0w3e/preview",
+      title: "Bachelorarbeit",
+      logo: "UnB",
+      cover: "thesis",
+      description: "Bewertung von Geschlechter- und Rassenverzerrungen bei automatischer Gesichtserkennung mit Deep-Learning-Modellen (MTCNN, DLIB, RetinaFace, FaceNet, VGG-Face) und statistischen Methoden wie Bayes'scher Inferenz und Konfusionsmatrizen. Aufgebaut auf den Modellen und der Codebasis von DeepFace.",
+      badges: ["Python", "Deep Learning", "Gesichtserkennung", "Bayes'sche Inferenz"],
+      paper: THESIS_PAPER_DE,
+      baseModel: "https://github.com/serengil/deepface",
     },
     {
-      title: "Capstone — Google",
-      description:
-        "Análise de um programa de bicicletas compartilhadas para converter usuários casuais em assinantes anuais, usando padrões de comportamento e métricas de engajamento.",
-      badges: ["Python", "Pandas", "Visualização de Dados"],
-      logo: "google",
-      pdf: "https://drive.google.com/file/d/17KlHx4Rxe77Tt4yrg192HytM8Gb4s4KW/preview",
-      github: "https://github.com/marinacsqueiroz/CyclistAnalysis",
+      title: "Wasserverbrauchsprognose (IoT)",
+      logo: "GO",
+      cover: "forecast",
+      live: "In Produktion",
+      paperLabel: "Details ansehen ↗",
+      description: "Stündliche Wasserverbrauchsprognose für IoT-Smart-Meter, entwickelt und in Produktion über 1.000+ Geräte-Metrik-Reihen.",
+      badges: ["Python", "PyTorch", "fastai", "Zeitreihen", "IoT"],
+      github: "https://github.com/marinacsqueiroz/forecasting",
+      paper: {
+        title: "Wasserverbrauchsprognose (IoT)",
+        sections: [
+          {
+            heading: "Was ich gebaut habe",
+            list: [
+              "Eine Pipeline, die verrauschte, kumulative Zählerstände in stündlichen Verbrauch umwandelt und Feldausfälle wie festsitzende Sensoren, Zählerrücksetzungen und Ausreißer behandelt.",
+              "Ein tabellarisches neuronales Netz (fastai/PyTorch), pro Zähler trainiert, mit Kalender- und Feiertagsmerkmalen.",
+              "Automatische Auswahl der Verlustfunktion (MAE, MSE, Huber) pro Zähler, die jeweils beste für jedes Gerät.",
+              "60-Tage-Prognosen mit Qualitätsüberwachung auf stündlicher, täglicher und wöchentlicher Ebene.",
+              "In Produktion über 1.000+ Geräte-Metrik-Reihen.",
+            ],
+          },
+          { heading: "Stack", badges: ["Python", "PyTorch", "fastai", "Zeitreihen", "IoT"] },
+        ],
+      },
     },
     {
-      title: "Algoritmos Preditivos",
-      description:
-        "Previsão de métricas prediais (energia, água, manutenção) com ~85% de acurácia para otimizar recursos e operações.",
-      badges: ["Séries Temporais", "FastAI", "scikit-learn", "Flask"],
-      logo: "orion",
-      pdf: "https://drive.google.com/file/d/1OCbpqZkQnJCHn_TDaaet8ueiCR6iKAqN/preview",
+      title: "Hepatitis-Überlebensprognose",
+      logo: "HS",
+      cover: "hepatitis",
+      description: "Klassifikationsmodell zur Vorhersage des Überlebens von Hepatitis-Patient:innen anhand von 19 klinischen Variablen. Verglich Decision Tree und Random Forest (scikit-learn), mit Hyperparameter-Tuning via GridSearchCV und wiederholter stratifizierter Kreuzvalidierung. Der Random Forest erreichte 0,88 ROC AUC, wobei die Prothrombinzeit die wichtigste Vorhersagevariable war.",
+      badges: ["Python", "scikit-learn", "Random Forest", "GridSearchCV", "Klassifikation"],
+      github: "https://github.com/marinacsqueiroz/DataAnalysisWithTree",
+    },
+    {
+      title: "Claude Skill Governance",
+      logo: "CS",
+      imgSrc: "governance",
+      description: "Governance für Team-Claude-Skills: jede Skill hat eine:n festgelegte:n Besitzer:in, ein manipulationssicherer CI-Guard blockiert PRs, die die Skill einer anderen Person berühren, und gültige PRs vom eigenen Besitzer werden ohne Wartezeit auf Review automatisch gemergt. Drei Meta-Skills lassen Claude selbst Skills erstellen, bearbeiten und importieren, von der Idee bis zum PR.",
+      badges: ["Claude Skills", "GitHub Actions", "PowerShell", "Python", "CI/CD"],
+      github: "https://github.com/marinacsqueiroz/claude-skills",
+    },
+    {
+      title: "E-Commerce-Datenplattform",
+      logo: "DP",
+      cover: "ecommerce",
+      private: true,
+      paperLabel: "Details ansehen ↗",
+      description: "Eine von Grund auf gebaute Medallion-Architektur für eine Second-Hand-E-Commerce-Plattform, von der Ingestion bis zu getesteten, orchestrierten Transformationen.",
+      badges: ["dbt", "Supabase Postgres", "Dagster", "Airbyte", "Deno/TypeScript", "Python"],
+      paper: {
+        title: "E-Commerce-Datenplattform",
+        sections: [
+          {
+            heading: "Was ich gebaut habe",
+            list: [
+              "Entwarf und implementierte eine Medallion-Architektur von Grund auf für eine Second-Hand-E-Commerce-Plattform.",
+              "Entwickelte 18 Serverless-Funktionen (Deno/TypeScript) für die inkrementelle Ingestion aus mehreren Quellen.",
+              "Implementierte dbt-Modelle mit automatisierten Datenqualitätstests (not_null, unique, expression_is_true) und Slack-Benachrichtigungen bei Fehlern.",
+              "Richtete Orchestrierung mit Dagster ein, die Airbyte-CDC-Ingestion mit den dbt-Transformationen integriert.",
+            ],
+          },
+          { heading: "Stack", badges: ["dbt", "Supabase Postgres", "Dagster", "Airbyte", "Deno/TypeScript", "Python"] },
+        ],
+      },
+    },
+    {
+      title: "Marktzeit",
+      logo: "MK",
+      imgSrc: "marktzeit",
+      live: "Live",
+      paperLabel: "Details ansehen ↗",
+      description: "Eine dreisprachige App für deutsche Weihnachtsmärkte (Filter, Karte, Reiseplan-Listen, Einladungen, Bewertungen und Kalender), gebaut mit Claude Code als Entwicklungsagent, nach einem Sprint-Board in Notion. Jede Task hatte 3 Stufen — bauen, validieren, als PM/PO testen — wobei der Agent den kompletten Ablauf Ende-zu-Ende prüfte und ich einen finalen Doppelcheck auf der veröffentlichten Seite machte.",
+      badges: ["Next.js", "TypeScript", "Supabase", "Tailwind", "Playwright", "Vercel"],
+      liveUrl: "https://christmas-market-pi.vercel.app",
+      github: "https://github.com/marinacsqueiroz/christmas-market",
+      paper: {
+        title: "Marktzeit — deutsche Weihnachtsmärkte, gebaut von einem KI-Agenten",
+        sections: [
+          {
+            heading: "Zusammenfassung",
+            text: 'Marktzeit ist eine Web-App, um Besuche auf deutschen Weihnachtsmärkten zu entdecken, zu planen und zu teilen. Man kann nach Bundesland, Stadt und Datum filtern, Märkte auf der Karte sehen, Favoriten speichern, "Möchte ich besuchen"-Listen mit Tag-für-Tag-Reiseplan erstellen, Freunde einladen, bewerten und den Reiseplan in den Google Kalender exportieren. Die Seite ist auf Portugiesisch, Englisch und Deutsch, mit hellem und dunklem Theme. Sie wurde von künstlicher Intelligenz gebaut: Claude Code schrieb als Entwicklungsagent den Code, führte die Tests aus und prüfte jeden Ablauf wie ein echter Nutzer. Ich agierte als PM/PO: legte fest, was ich wollte, machte eine zweite Prüfung auf der veröffentlichten Seite und entschied, was live ging. Die Arbeit war auf einem Sprint-Board in Notion organisiert.',
+          },
+          {
+            heading: "Wie der Prozess funktionierte",
+            list: [
+              "Das Notion-Board war die Quelle der Wahrheit. Jedes Feature war eine Task mit drei Sub-Tasks, immer in derselben Reihenfolge: 🔨 Bau (der Agent implementiert), ✅ Output-Validierung (die Checkliste wird zu ausführbaren Prüfungen gegen Postgres, den Browser und die echte Datenbank) und 🧪 PM/PO-Test (ein Geschäftsszenario mit Figuren — der Agent führt es zuerst selbst aus, wie ein echter Nutzer, und protokolliert das Ergebnis ehrlich in Notion).",
+              "Wiederverwendbare Agent-Skills für jede Phase (task-bauen, output-validieren, pmpo-test) sagten dem Agenten, wie er jede Task bauen, validieren und testen sollte, einschließlich unterwegs gelernter Regeln (RLS immer aktiv, explizite GRANTs, keine geheimen Schlüssel im Frontend, Migrations in Reihenfolge).",
+              "Kurze, überprüfbare Zyklen: der Agent aktualisierte den Status in Notion, machte kleine Commits, öffnete einen PR nur auf Anfrage und führte CI bei jeder Änderung aus. Deployments per PR und Merge, veröffentlicht auf Vercel.",
+              'Finaler Doppelcheck durch mich: nachdem der Agent den Ablauf bereits Ende-zu-Ende geprüft hatte, wiederholte ich denselben Ablauf auf der veröffentlichten Seite — und erfasste, was eine automatisierte Umgebung nicht sieht, wie die tatsächliche Kartendarstellung, die WhatsApp-Link-Vorschau, die E-Mail im Posteingang und die echte Nutzung auf dem Handy. Erst danach wechselte die Task von "In Review" zu "Done". Dieser Check führte noch am selben Tag zu echten Anpassungen: ein abgeschnittenes Datumsfeld, ein beschnittenes Vorschaubild bei WhatsApp, und der Wunsch, den Reiseplan nach Woche, Monat und Jahr zu sehen.',
+            ],
+          },
+          {
+            heading: "Was geliefert wurde (6 Sprints)",
+            list: [
+              "Supabase-Datenbank (Postgres) mit Row-Level Security (RLS), API-Funktionen und Einladungen; Benachrichtigungs-E-Mails über Edge Functions.",
+              "Next.js-Frontend (React, Tailwind) auf Portugiesisch, Englisch und Deutsch, mit hellem/dunklem Theme, weihnachtlichem Look und eingebauter Barrierefreiheit.",
+              "Login, Profil und Kontolöschung; Katalogsuche und Auflistung mit URL-gesteuerten Filtern — ebenfalls vom Agenten gebaut und validiert; Marktdetailseiten mit Berliner Zeit, Karte und Open-Graph-Vorschauen.",
+              "Interaktive Karte mit Clustering; Favoriten; Listen mit Tag-für-Tag-Reiseplan und Kalenderansichten nach Woche/Monat/Jahr.",
+              "Teilen mit Rollen (Besitzerin, Bearbeiter:in, Betrachter:in); öffentliche und private Bewertungen; .ics-Feed und Google-Kalender-Export.",
+            ],
+          },
+          {
+            heading: "Qualität & Tests",
+            list: [
+              "101 Unit-Tests und Datenbankprüfungen mit RLS bei jedem Sprint.",
+              "14 End-to-End-Playwright-Suiten (etwa 1.500 Prüfungen pro Durchlauf, 3 aufeinanderfolgende Durchläufe ohne Fehler), mit Barrierefreiheitsprüfungen (axe) auf 20 Routen in beiden Themes und einem Lighthouse-Barrierefreiheitswert von 100.",
+              "CI auf GitHub Actions: Typen, Tests, Build und Datenbankvalidierung gegen eine temporäre Postgres-Instanz.",
+              "Wenn ein Test fehlschlägt, bewahrt der Bericht einen Screenshot, den Bildschirmtext und einen Playwright-Trace auf.",
+            ],
+          },
+          {
+            heading: "Was ich gelernt habe",
+            text: "Ein KI-Agent bringt mit Prozess mehr als mit losen Prompts. Den Unterschied machte das Task-Board mit verpflichtender Validierung, automatisierten Tests bei jeder Auslieferung und Ehrlichkeit darüber, was nicht überprüft werden konnte. Die Rollenteilung half ebenfalls: der Agent macht die vollständige, wiederholbare Prüfung, und die Person macht einen letzten, fokussierten Doppelcheck auf das, was sich nur im echten Produkt zeigt — so muss die Person die Probleme nicht finden, sondern nur bestätigen, dass der Ablauf so funktioniert, wie sie es will.",
+          },
+          { heading: "Stack", badges: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Postgres", "RLS", "Edge Functions", "Vercel", "Playwright", "Vitest", "GitHub Actions", "Notion", "Claude Code"] },
+        ],
+      },
     },
   ],
 };
 
+// ---------------------------------------------------------------- content --
+
 const content: Record<Lang, SiteContent> = {
   en: {
-    nav: { experience: "Experience", projects: "Projects", contact: "Contact" },
-    hero: {
-      eyebrow: "DATA & AUTOMATION ENGINEER · BERLIN, GERMANY",
-      titleLine1: "From robots",
-      titleLine2: "to",
-      titleAccent: "data.",
-      lede: "Mechatronics engineer who found her path in data. Today I design data architecture, build production AI agents and ship the pipelines that save teams real time and money — then stay until they work.",
-      roleTag: "Forward Deployed Engineer",
-      cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
-    },
-    impact: {
-      heading: "Impact, in numbers",
-      stats: [
-        { value: "90%", label: "faster reporting — 20 days to 2, ToysReloved" },
-        { value: "+70%", label: "pricing & ID confidence, ToysReloved" },
-        { value: "R$30k", label: "saved monthly on staff allocation, Grupo Orion" },
-        { value: "75%", label: "faster financial allocation process, Grupo Orion" },
+    nav: { about: "About", agents: "Agents", projects: "Projects", contact: "Contact" },
+    about: {
+      heading: "About",
+      bio: [
+        "Engineer in Berlin with 4+ years building AI and automation that teams actually use. I build the data layer from scratch and the applications with agents on top of it, and figure out the right way to do it with the people involved: how the data should flow, what the agents should do, where a human decides, and how we know it works. I work in Python and SQL, from the first conversation with the people who run a process to production and daily use, and I train people to adopt what I build.",
+        "I care about AI that's measurable and trustworthy: a test set built from confirmed cases, a human approving what matters, and a clear trace of why a decision was made. Every tool I build comes with a guide others can follow. I started as a junior data scientist, grew into leading data, backend and frontend work, and now own problems end to end, working close to the people who benefit.",
+      ],
+      focusLabel: "What I Bring to the Team",
+      focus: [
+        { title: "AI agents and workflows", body: "Designing agents that run in production, with a human approving what matters." },
+        { title: "Reliability and evaluation", body: "Tests, tracing and monitoring that keep AI measurable, traceable and trustworthy." },
+        { title: "Data foundations", body: "Connecting sources, organizing data and defining the numbers, so every team decides from the same facts." },
+        { title: "Process design and adoption", body: "Mapping how work really happens, redesigning it, writing guides and training people until it is used." },
       ],
     },
-    experience: {
-      heading: "Work experience",
-      intro: "4+ years, three companies, one thread: go where the team works, build what they need, stay until it runs in production.",
-      employers: EMPLOYERS.en,
-      more: "Show more",
-      less: "Show less",
+    hero: {
+      eyebrow: "DATA & AUTOMATION ENGINEER · BERLIN, GERMANY",
+      titleLine1: "Data, agents",
+      titleLine2: "and",
+      titleAccent: "the right way to build them.",
+      lede: "I design data architecture, build AI agents that run in production, and ship the pipelines that save teams real time and money — then stay until they work.",
+      roleTag: "Data & Automation Engineer",
+      cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
+      facts: {
+        location: "Based in Berlin",
+        items: [
+          { label: "Experience", value: "4+ years in data engineering & AI agents" },
+          { label: "Languages", value: "Portuguese (native) · English (fluent) · German (basic)" },
+          { label: "Work permit", value: "EU Blue Card" },
+        ],
+      },
+    },
+    agents: {
+      countLabel: "agents in daily production",
+      heading: "Agents in production",
+      intro: "Responsible for the agent layer, built from scratch: each one has a single job, a safeguard, a human somewhere in the loop, its own tools through MCP servers I built, and database access controlled with OAuth.",
+    },
+    impact: {
+      heading: "What I can do for your company",
+      items: [
+        { value: "50% faster", label: "Agents your team uses, with a human approving what matters." },
+        { value: "+70% confidence", label: "Tested and traced AI you can measure and trust." },
+        { value: "100% connected", label: "One integrated company, deciding from the same facts." },
+        { value: "75% faster", label: "Processes redesigned right, with guides anyone can follow." },
+        { value: "90% fewer delays", label: "Problems traced to the cause and fixed before they cost you." },
+      ],
     },
     projects: {
       heading: "Projects",
       intro: "Academic and personal work that shaped how I think about data, fairness and forecasting.",
-      items: PROJECTS.en,
-      viewPdf: "Read it",
       openPdf: "Open PDF",
+      openPaper: "Read abstract ↗",
       openGithub: "GitHub",
+      baseModel: "Base model",
+      privateNote: "Private code",
+      visitSite: "Visit site",
     },
     stack: {
-      heading: "Tools & background",
+      heading: "Tools & Technical Skills",
       groups: [
         { label: "Languages & AI", items: ["Python", "TypeScript", "LangGraph", "MCP", "OpenAI / Claude / Hugging Face APIs"] },
         { label: "Data", items: ["SQL", "dbt", "PostgreSQL (Supabase)", "Airbyte", "ETL/ELT", "Power BI"] },
@@ -303,71 +805,84 @@ const content: Record<Lang, SiteContent> = {
       },
       languages: { heading: "Languages", items: "Portuguese (native) · English (fluent) · German (basic)" },
     },
-    footer: {
-      heading: "Let's talk",
-      cta: "Open to data, automation and forward-deployed engineering roles.",
-      location: "Berlin, Germany",
-      rights: "Marina Lucchesi",
-    },
+    footer: { heading: "Contact", cta: "Open to data engineering and AI agent roles.", location: "Berlin, Germany", rights: "Marina Lucchesi" },
   },
-  pt: {
-    nav: { experience: "Experiência", projects: "Projetos", contact: "Contato" },
+  de: {
+    nav: { about: "Über mich", agents: "Agenten", projects: "Projekte", contact: "Kontakt" },
+    about: {
+      heading: "Über mich",
+      bio: [
+        "Ingenieurin in Berlin mit über 4 Jahren Erfahrung im Aufbau von KI und Automatisierung, die Teams wirklich nutzen. Ich baue die Datenschicht von Grund auf und die Anwendungen mit Agenten darauf und finde zusammen mit den Beteiligten den richtigen Weg: wie die Daten fließen sollen, was die Agenten tun sollen, wo ein Mensch entscheidet und woher wir wissen, dass es funktioniert. Ich arbeite mit Python und SQL, vom ersten Gespräch mit denjenigen, die einen Prozess betreiben, bis zur Produktion und täglichen Nutzung, und schule die Menschen darin, das von mir Gebaute zu übernehmen.",
+        "Mir ist messbare und vertrauenswürdige KI wichtig: ein aus bestätigten Fällen aufgebautes Testset, ein Mensch, der das Wichtige genehmigt, und eine klare Spur, warum eine Entscheidung getroffen wurde. Jedes Tool, das ich baue, kommt mit einer Anleitung, der andere folgen können. Ich begann als Junior-Data-Scientist, wuchs in die Leitung von Daten-, Backend- und Frontend-Arbeit hinein, und übernehme heute Probleme Ende-zu-Ende, nah an denen, die davon profitieren.",
+      ],
+      focusLabel: "Was ich dem Team bringe",
+      focus: [
+        { title: "KI-Agenten und Arbeitsabläufe", body: "Ich entwerfe Agenten, die in Produktion laufen, mit einem Menschen, der das Wichtige genehmigt." },
+        { title: "Zuverlässigkeit und Evaluation", body: "Tests, Tracing und Monitoring, die KI messbar, nachvollziehbar und vertrauenswürdig halten." },
+        { title: "Datenfundament", body: "Ich verbinde Quellen, organisiere die Daten und definiere die Kennzahlen, damit jedes Team aus denselben Fakten entscheidet." },
+        { title: "Prozessdesign und Akzeptanz", body: "Ich erfasse, wie die Arbeit wirklich abläuft, gestalte sie neu, schreibe Anleitungen und schule Menschen, bis es echte Nutzung wird." },
+      ],
+    },
     hero: {
-      eyebrow: "DATA & AUTOMATION ENGINEER · BERLIM, ALEMANHA",
-      titleLine1: "Do robô",
-      titleLine2: "ao",
-      titleAccent: "dado.",
-      lede: "Engenheira mecatrônica que encontrou seu caminho nos dados. Hoje desenho arquitetura de dados, construo agentes de IA em produção e entrego os pipelines que economizam tempo e dinheiro de verdade para os times — e fico até funcionarem.",
-      roleTag: "Forward Deployed Engineer",
-      cta: { email: "E-mail", linkedin: "LinkedIn", github: "GitHub" },
+      eyebrow: "DATA & AUTOMATION ENGINEER · BERLIN, DEUTSCHLAND",
+      titleLine1: "Daten, Agenten",
+      titleLine2: "und",
+      titleAccent: "der richtige Weg, sie zu bauen.",
+      lede: "Ich entwerfe Datenarchitektur, baue KI-Agenten, die in Produktion laufen, und liefere die Pipelines, die Teams echte Zeit und Geld sparen — und bleibe, bis sie funktionieren.",
+      roleTag: "Data & Automation Engineer",
+      cta: { email: "E-Mail", linkedin: "LinkedIn", github: "GitHub" },
+      facts: {
+        location: "Ansässig in Berlin",
+        items: [
+          { label: "Erfahrung", value: "Über 4 Jahre in Data Engineering und KI-Agenten" },
+          { label: "Sprachen", value: "Portugiesisch (Muttersprache) · Englisch (fließend) · Deutsch (Grundkenntnisse)" },
+          { label: "Arbeitserlaubnis", value: "EU Blue Card" },
+        ],
+      },
+    },
+    agents: {
+      countLabel: "Agenten in täglicher Produktion",
+      heading: "Agenten in Produktion",
+      intro: "Ich bin für die Agentenschicht verantwortlich, von Grund auf gebaut: jeder mit einer einzigen Aufgabe, einer Sicherheitsvorkehrung, einem Menschen irgendwo im Loop, eigenen Tools über von mir selbst gebaute MCP-Server, und Datenbankzugriff, der über OAuth kontrolliert wird.",
     },
     impact: {
-      heading: "Impacto, em números",
-      stats: [
-        { value: "90%", label: "mais rápido no relatório — de 20 para 2 dias, ToysReloved" },
-        { value: "+70%", label: "confiança em precificação e identificação, ToysReloved" },
-        { value: "R$30k", label: "economizados por mês na escala de equipe, Grupo Orion" },
-        { value: "75%", label: "mais rápido no processo de rateio financeiro, Grupo Orion" },
+      heading: "Was ich für Ihr Unternehmen tun kann",
+      items: [
+        { value: "50 % schneller", label: "Agenten, die Ihr Team nutzt, mit einem Menschen, der das Wichtige genehmigt." },
+        { value: "+70 % Vertrauen", label: "Getestete und nachvollziehbare KI, der man vertrauen kann." },
+        { value: "100 % vernetzt", label: "Ein integriertes Unternehmen, das aus denselben Fakten entscheidet." },
+        { value: "75 % schneller", label: "Richtig neu gestaltete Prozesse, mit Anleitungen, denen jeder folgt." },
+        { value: "90 % weniger Verzögerungen", label: "Probleme bis zur Ursache zurückverfolgt und behoben, bevor sie teuer werden." },
       ],
-    },
-    experience: {
-      heading: "Experiência profissional",
-      intro: "Mais de 4 anos, três empresas, um fio condutor: ir até onde o time trabalha, construir o que falta e ficar até funcionar em produção.",
-      employers: EMPLOYERS.pt,
-      more: "Ver mais",
-      less: "Ver menos",
     },
     projects: {
-      heading: "Projetos",
-      intro: "Trabalhos acadêmicos e pessoais que moldaram meu jeito de pensar sobre dados, equidade e previsão.",
-      items: PROJECTS.pt,
-      viewPdf: "Ler",
-      openPdf: "Abrir PDF",
+      heading: "Projekte",
+      intro: "Akademische und persönliche Arbeiten, die meine Denkweise über Daten, Fairness und Prognosen geprägt haben.",
+      openPdf: "PDF öffnen",
+      openPaper: "Abstract lesen ↗",
       openGithub: "GitHub",
+      baseModel: "Basismodell",
+      privateNote: "Privater Code",
+      visitSite: "Seite besuchen",
     },
     stack: {
-      heading: "Ferramentas e formação",
+      heading: "Tools & technische Fähigkeiten",
       groups: [
-        { label: "Linguagens & IA", items: ["Python", "TypeScript", "LangGraph", "MCP", "APIs OpenAI / Claude / Hugging Face"] },
-        { label: "Dados", items: ["SQL", "dbt", "PostgreSQL (Supabase)", "Airbyte", "ETL/ELT", "Power BI"] },
-        { label: "Backend & nuvem", items: ["Flask", "FastAPI", "GCP Cloud Run", "Azure Functions", "Vercel", "n8n", "GitHub Actions"] },
-        { label: "Frontend & operação", items: ["React", "Claude Code", "Linux (SSH, cron, pm2)", "Git"] },
+        { label: "Sprachen & KI", items: ["Python", "TypeScript", "LangGraph", "MCP", "OpenAI / Claude / Hugging Face APIs"] },
+        { label: "Daten", items: ["SQL", "dbt", "PostgreSQL (Supabase)", "Airbyte", "ETL/ELT", "Power BI"] },
+        { label: "Backend & Cloud", items: ["Flask", "FastAPI", "GCP Cloud Run", "Azure Functions", "Vercel", "n8n", "GitHub Actions"] },
+        { label: "Frontend & Betrieb", items: ["React", "Claude Code", "Linux (SSH, cron, pm2)", "Git"] },
       ],
       education: {
-        heading: "Formação",
-        degree: "Engenharia Mecatrônica, Robótica e Controle e Automação",
+        heading: "Ausbildung",
+        degree: "B.Eng. in Mechatronik, Robotik sowie Steuerungs- und Automatisierungstechnik",
         school: "Universidade de Brasília (UnB)",
-        dates: "fev/2016 – set/2022",
-        note: "Diploma reconhecido no Anabin (Alemanha).",
+        dates: "Feb. 2016 – Sep. 2022",
+        note: "Abschluss bei Anabin (Deutschland) anerkannt.",
       },
-      languages: { heading: "Idiomas", items: "Português (nativo) · Inglês (fluente) · Alemão (básico)" },
+      languages: { heading: "Sprachen", items: "Portugiesisch (Muttersprache) · Englisch (fließend) · Deutsch (Grundkenntnisse)" },
     },
-    footer: {
-      heading: "Vamos conversar",
-      cta: "Aberta a oportunidades em dados, automação e engenharia forward-deployed.",
-      location: "Berlim, Alemanha",
-      rights: "Marina Lucchesi",
-    },
+    footer: { heading: "Kontakt", cta: "Offen für Rollen in Data Engineering und KI-Agenten.", location: "Berlin, Deutschland", rights: "Marina Lucchesi" },
   },
 };
 
@@ -377,4 +892,16 @@ export const GITHUB = "https://github.com/marinacsqueiroz";
 
 export function getContent(lang: Lang): SiteContent {
   return content[lang];
+}
+
+export function getAgents(lang: Lang): Agent[] {
+  return AGENTS[lang];
+}
+
+export function getDemo(lang: Lang, key: DemoKey): Demo {
+  return DEMO[lang][key];
+}
+
+export function getProjects(lang: Lang): Project[] {
+  return PROJECTS[lang];
 }

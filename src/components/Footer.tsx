@@ -1,30 +1,32 @@
 import { useLang } from "../i18n";
-import { EMAIL, GITHUB, LINKEDIN } from "../content";
+import { LINKEDIN, GITHUB, EMAIL } from "../content";
 
 export default function Footer() {
   const { t } = useLang();
-  const { footer } = t;
 
   return (
-    <footer className="site-footer" id="contact">
+    <footer className="site-footer" id="contact" data-node="05">
       <div className="container">
-        <h2>{footer.heading}</h2>
-        <p className="cta">{footer.cta}</p>
+        <div className="eyebrow-row">
+          <span className="eyebrow num">05</span>
+        </div>
+        <h2>{t.footer.heading}</h2>
+        <p className="cta">{t.footer.cta}</p>
         <div className="footer-links">
-          <a className="btn primary" href={`mailto:${EMAIL}`}>
-            {EMAIL}
-          </a>
-          <a className="btn" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
-            LinkedIn ↗
+          <a className="btn primary" href={LINKEDIN} target="_blank" rel="noopener noreferrer">
+            LinkedIn
           </a>
           <a className="btn" href={GITHUB} target="_blank" rel="noopener noreferrer">
-            GitHub ↗
+            GitHub
+          </a>
+          <a className="btn" href={`mailto:${EMAIL}`}>
+            {EMAIL}
           </a>
         </div>
         <div className="footer-meta">
-          <span>{footer.location}</span>
+          <span>{t.footer.location}</span>
           <span>
-            © {new Date().getFullYear()} {footer.rights}
+            © {new Date().getFullYear()} {t.footer.rights}
           </span>
         </div>
       </div>

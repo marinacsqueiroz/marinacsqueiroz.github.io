@@ -6,12 +6,12 @@ const STORAGE_KEY = "ml-portfolio-lang";
 function detectInitialLang(): Lang {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "en" || saved === "pt") return saved;
+    if (saved === "en" || saved === "de") return saved;
   } catch {
     /* localStorage unavailable (private mode, etc.) — fall through */
   }
-  if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("pt")) {
-    return "pt";
+  if (typeof navigator !== "undefined" && navigator.language?.toLowerCase().startsWith("de")) {
+    return "de";
   }
   return "en";
 }
