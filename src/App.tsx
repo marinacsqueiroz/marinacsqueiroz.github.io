@@ -1,24 +1,24 @@
-import React from "react";
-import Menu from "./components/Menu";
-import MarinaSection from "./sections/Marina";
-import ExperienciaSection from "./sections/Experiencia";
-import ProjetosSection from "./sections/Projetos";
-import Footer from "./sections/Footer";
+import { LangProvider } from "./i18n";
+import Header from "./components/Header";
+import Hero from "./components/Hero";
+import Impact from "./components/Impact";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Stack from "./components/Stack";
+import Footer from "./components/Footer";
 
-const App: React.FC = () => {
+export default function App() {
   return (
-    <div className="background">
-      <Menu />
-
-    
-        <MarinaSection />
-        <ExperienciaSection />
-        <ProjetosSection />
-
-            <Footer /> {/* 👈 adiciona o rodapé */}
-
-    </div>
+    <LangProvider>
+      <Header />
+      <main>
+        <Hero />
+        <Impact />
+        <Experience />
+        <Projects />
+        <Stack />
+      </main>
+      <Footer />
+    </LangProvider>
   );
-};
-
-export default App;
+}
