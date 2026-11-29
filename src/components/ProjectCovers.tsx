@@ -3,7 +3,7 @@
 
 export function ThesisCover() {
   return (
-    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="thesisBg" cx="50%" cy="38%" r="75%">
           <stop offset="0%" stopColor="#1b4536" />
@@ -201,7 +201,7 @@ export function ForecastCover() {
 
 export function GovernanceCover() {
   return (
-    <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 400 240" xmlns="http://www.w3.org/2000/svg">
       <defs>
         <radialGradient id="govBg" cx="50%" cy="22%" r="85%">
           <stop offset="0%" stopColor="#1b4536" /><stop offset="100%" stopColor="#0d1f18" />
