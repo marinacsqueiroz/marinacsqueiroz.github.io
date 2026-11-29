@@ -221,7 +221,7 @@ section + section { border-top: 1px solid var(--line); }
 .project-card .logo { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font: 700 0.9rem var(--f-display); background: var(--surface-2); color: var(--fg); }
 .project-card .cover { width: calc(100% + 40px); margin: -20px -20px 0; height: 170px; border-radius: 11px 11px 0 0; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .project-card .cover svg { width: 100%; height: 100%; display: block; }
-.project-card .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project-card .cover img { width: 100%; height: 100%; object-fit: contain; display: block; background: var(--surface-2); }
 .project-card .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 .project-card h3 { font-size: 1.03rem; }
 .project-card p { color: var(--muted); font-size: 0.89rem; }
