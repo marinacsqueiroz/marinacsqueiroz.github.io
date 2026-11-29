@@ -43,7 +43,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   position: sticky; top: 0; z-index: 30; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line);
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px;
-  padding: 14px max(20px, env(safe-area-inset-left, 0px));
+  padding: 14px max(24px, env(safe-area-inset-left, 0px));
 }
 .brand { display: flex; flex-direction: column; min-width: 0; }
 .brand strong { font-family: var(--f-display); font-size: 1.1rem; font-weight: 700; white-space: nowrap; }
@@ -61,8 +61,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 
 /* ---------- trail spine ---------- */
 .content-col { position: relative; }
-@media (min-width: 640px) { .content-col { padding-left: 12px; } }
-@media (max-width: 639px) { .content-col { padding-left: 28px; } }
+@media (min-width: 640px) { .content-col { padding-left: 20px; } }
+@media (max-width: 639px) { .content-col { padding-left: 36px; } }
 .spine-svg { position: absolute; left: 0; top: 0; width: 32px; height: 100%; pointer-events: none; z-index: 0; }
 .spine-svg path { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .spine-node { position: absolute; left: 0; width: 11px; height: 11px; margin-left: -5.5px; margin-top: -5.5px; border-radius: 50%;
