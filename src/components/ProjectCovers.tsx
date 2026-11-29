@@ -246,9 +246,9 @@ export function GovernanceCover() {
       </g>
       <g fontFamily="ui-monospace,monospace" fontSize="9">
         <rect x="20" y="206" width="178" height="26" rx="6" fill="#2a1414" stroke="#6b2c2c" />
-        <text x="34" y="223" fill="#e8a2a2">✕ not owner — blocked</text>
+        <text x="34" y="223" fill="#e8a2a2">✕ not owner, blocked</text>
         <rect x="202" y="206" width="178" height="26" rx="6" fill="#123020" stroke="#2f6b4d" />
-        <text x="216" y="223" fill="#8be3ba">✓ owner — auto-merged</text>
+        <text x="216" y="223" fill="#8be3ba">✓ owner, auto-merged</text>
       </g>
     </svg>
   );
