@@ -40,6 +40,16 @@ export default function Agents() {
             </article>
           ))}
         </div>
+
+        <h3 className="roster-heading">{t.agents.rosterHeading}</h3>
+        <div className="roster-grid">
+          {t.agents.roster.map((r) => (
+            <div className="roster-item" key={r.name}>
+              <strong>{r.name}</strong>
+              <span>{r.does}</span>
+            </div>
+          ))}
+        </div>
       </section>
 
       {openDemo && <DemoModal demoKey={openDemo} onClose={() => setOpenDemo(null)} />}

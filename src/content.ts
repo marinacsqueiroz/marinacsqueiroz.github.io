@@ -122,7 +122,13 @@ export interface SiteContent {
     cta: { email: string; linkedin: string; github: string };
     facts: { location: string; items: FactItem[] };
   };
-  agents: { countLabel: string; heading: string; intro: string };
+  agents: {
+    countLabel: string;
+    heading: string;
+    intro: string;
+    rosterHeading: string;
+    roster: { name: string; does: string }[];
+  };
   impact: { heading: string; items: ImpactItem[] };
   projects: {
     heading: string;
@@ -767,6 +773,27 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "agents in daily production",
       heading: "Agents in production",
       intro: "I take ownership of the agent layer, built from scratch: each one has a single job, a safeguard, a human somewhere in the loop, its own tools through MCP servers I built, and database access controlled with OAuth.",
+      rosterHeading: "All 18, at a glance",
+      roster: [
+        { name: "Review Queue Pricing Agent", does: "Researches market prices for items awaiting review." },
+        { name: "High-Price Audit Agent", does: "Checks newly listed items with a suspicious price against the market." },
+        { name: "Toy Jury Feedback Agent", does: "Turns daily team feedback into tracked tickets." },
+        { name: "Feedback Triage Agent", does: "Turns feedback tickets into rated, actionable tasks." },
+        { name: "Daily Sorting Fix Agent", does: "Turns sorting-quality findings into tested code fixes and opens the PR." },
+        { name: "Ops Error Monitor Agent", does: "Reads production errors, investigates them, and pushes a fix branch." },
+        { name: "Deleted-Items Fix Agent", does: "Analyzes deleted items from the daily audit and pushes pipeline fixes." },
+        { name: "Semantic Layer Sync Agent", does: "Keeps the data warehouse's semantic layer in sync every night and suggests missing metrics." },
+        { name: "Anomaly Resolution Agent", does: "Turns confirmed data anomalies into structured records and opens the fixing PR." },
+        { name: "Database Anomaly Agent", does: "Turns daily database alerts into tracked tasks." },
+        { name: "Agent Dashboard Updater", does: "Refreshes the team's agent dashboard every morning with the latest findings." },
+        { name: "Weekly Drops Slides Agent", does: "Builds the weekly social media slides and publishes them." },
+        { name: "Findings Analyzer Agent", does: "Finds an agent's top root causes from its own history and proposes prompt fixes." },
+        { name: "Findings Refresh Agent", does: "Updates one agent's entry on the team dashboard, on demand." },
+        { name: "Tech Feedback Sync Agent", does: "Syncs feedback threads into their tracking boards and triages status." },
+        { name: "Daily Sorting Validation Agent", does: "Checks the day's pricing results against live market data and publishes a dashboard." },
+        { name: "Review Validation Agent", does: "Re-runs the pricing agent for items missing required research." },
+        { name: "Deleted-Items Audit Agent", does: "Audits items deleted in the last 24 hours and proposes improvements." },
+      ],
     },
     impact: {
       heading: "What I can do for your company",
@@ -844,6 +871,27 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "Agenten in täglicher Produktion",
       heading: "Agenten in Produktion",
       intro: "Ich übernehme die Verantwortung für die Agentenschicht, von Grund auf gebaut: jeder mit einer einzigen Aufgabe, einer Sicherheitsvorkehrung, einem Menschen irgendwo im Loop, eigenen Tools über von mir selbst gebaute MCP-Server, und Datenbankzugriff, der über OAuth kontrolliert wird.",
+      rosterHeading: "Alle 18 auf einen Blick",
+      roster: [
+        { name: "Review-Queue-Preisagent", does: "Recherchiert Marktpreise für Artikel, die auf Prüfung warten." },
+        { name: "Hochpreis-Audit-Agent", does: "Prüft neu eingestellte Artikel mit verdächtigem Preis gegen den Markt." },
+        { name: "Toy-Jury-Feedback-Agent", does: "Wandelt tägliches Team-Feedback in verfolgte Tickets um." },
+        { name: "Feedback-Triage-Agent", does: "Wandelt Feedback-Tickets in bewertete, umsetzbare Aufgaben um." },
+        { name: "Sortier-Fix-Agent", does: "Wandelt Befunde zur Sortierqualität in getestete Code-Fixes um und öffnet den PR." },
+        { name: "Ops-Fehlerüberwachungs-Agent", does: "Liest Produktionsfehler, untersucht sie und pusht einen Fix-Branch." },
+        { name: "Gelöschte-Artikel-Fix-Agent", does: "Analysiert gelöschte Artikel aus dem täglichen Audit und pusht Pipeline-Fixes." },
+        { name: "Semantic-Layer-Sync-Agent", does: "Hält die semantische Schicht des Data Warehouse jede Nacht synchron und schlägt fehlende Kennzahlen vor." },
+        { name: "Anomalie-Lösungs-Agent", does: "Wandelt bestätigte Datenanomalien in strukturierte Datensätze um und öffnet den Fix-PR." },
+        { name: "Datenbank-Anomalie-Agent", does: "Wandelt tägliche Datenbank-Alarme in verfolgte Aufgaben um." },
+        { name: "Agent-Dashboard-Updater", does: "Aktualisiert jeden Morgen das Team-Dashboard mit den neuesten Befunden." },
+        { name: "Wochen-Highlights-Slides-Agent", does: "Erstellt die wöchentlichen Social-Media-Folien und veröffentlicht sie." },
+        { name: "Findings-Analyzer-Agent", does: "Findet die Hauptursachen eines Agenten aus dessen eigener Historie und schlägt Prompt-Fixes vor." },
+        { name: "Findings-Refresh-Agent", does: "Aktualisiert auf Anfrage den Eintrag eines Agenten im Team-Dashboard." },
+        { name: "Tech-Feedback-Sync-Agent", does: "Synchronisiert Feedback-Threads mit ihren Tracking-Boards und triagiert den Status." },
+        { name: "Tägliche Sortier-Validierung", does: "Prüft die Preisergebnisse des Tages gegen Live-Marktdaten und veröffentlicht ein Dashboard." },
+        { name: "Review-Validierungs-Agent", does: "Führt den Preisagenten erneut für Artikel ohne erforderliche Recherche aus." },
+        { name: "Gelöschte-Artikel-Audit-Agent", does: "Prüft in den letzten 24 Stunden gelöschte Artikel und schlägt Verbesserungen vor." },
+      ],
     },
     impact: {
       heading: "Was ich für Ihr Unternehmen tun kann",
