@@ -66,7 +66,7 @@ export interface Demo {
   finalExplain: string;
 }
 
-export type DemoKey = "pricing" | "itemReview" | "selfHealing" | "engineering";
+export type DemoKey = "pricing" | "itemReview" | "selfHealing" | "engineering" | "feedbackTriage";
 
 export interface PaperSection {
   heading: string;
@@ -126,8 +126,7 @@ export interface SiteContent {
     countLabel: string;
     heading: string;
     intro: string;
-    rosterHeading: string;
-    roster: { name: string; does: string }[];
+    patternNote: string;
   };
   impact: { heading: string; items: ImpactItem[] };
   projects: {
@@ -181,6 +180,13 @@ const AGENTS: Record<Lang, Agent[]> = {
       safe: "Tests the fix against real, already-approved data before opening a PR, and messages Marina with what happened, what changed, and the test results.",
       demoKey: "selfHealing",
     },
+    {
+      name: "Feedback Triage Agent",
+      trigger: "New message in the team feedback channel",
+      does: "Reads a piece of feedback and turns it into a rated, actionable task on the right board.",
+      safe: "Checks for a matching open task first, so the same issue never gets filed twice.",
+      demoKey: "feedbackTriage",
+    },
   ],
   de: [
     {
@@ -210,6 +216,13 @@ const AGENTS: Record<Lang, Agent[]> = {
       does: "Führt die Analyse erneut auf einem stärkeren Modell (Opus) aus, liest den relevanten Code und behebt die Ursache.",
       safe: "Testet den Fix gegen echte, bereits genehmigte Daten, bevor ein PR geöffnet wird, und schickt Marina eine Nachricht mit dem, was passiert ist, was sich geändert hat, und den Testergebnissen.",
       demoKey: "selfHealing",
+    },
+    {
+      name: "Feedback-Triage-Agent",
+      trigger: "Neue Nachricht im Team-Feedback-Kanal",
+      does: "Liest ein Stück Feedback und wandelt es in eine bewertete, umsetzbare Aufgabe auf dem richtigen Board um.",
+      safe: "Prüft zuerst auf eine passende offene Aufgabe, damit dasselbe Problem nie doppelt angelegt wird.",
+      demoKey: "feedbackTriage",
     },
   ],
 };
@@ -331,6 +344,34 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalBadge: "Project scaffolded, context saved",
       finalExplain: "26 tasks across 3 sprints, built in order: database, then backend, then frontend. 3 of them needed a self-correction loop before passing both checks. The full record of what was built and why is saved at the end, for the next sprint, and for me.",
     },
+    feedbackTriage: {
+      label: "Try me",
+      badge: "DEMO · mocked data, for illustration",
+      title: "Feedback Triage Agent",
+      kind: "price",
+      before: "Before",
+      beforeText: "feedback from the team sat in a chat thread until someone remembered to turn it into a task, by which point the context, and sometimes the message itself, was gone.",
+      after: "Now",
+      afterText: "the agent picks up new feedback as it comes in, reads the full thread for context, and turns it into a rated task on the right board.",
+      toyName: 'Feedback: "sorting keeps missing the same brand of board game"',
+      toyCond: "Posted in the team feedback channel, with 2 replies",
+      runLabel: "Run the agent",
+      againLabel: "Run again",
+      closeLabel: "Close",
+      checking: "Reading the thread…",
+      steps: [
+        { label: "Read the thread", detail: "Pulls the message and its replies for full context.", price: "3 messages read" },
+        { label: "Check for duplicates", detail: "Searches the backlog for a task already covering this.", price: "No match found" },
+        { label: "Classify & rate", detail: "Scores urgency and effort against the backlog's own criteria.", price: "P2 · ~2h estimate" },
+      ],
+      guardHeading: "Guardrail applied",
+      guards: [
+        "Always checks the backlog for a matching open task first, and updates that one instead of creating a duplicate.",
+      ],
+      finalHeading: "Outcome",
+      finalBadge: "Task created and linked",
+      finalExplain: "Opened a new task on the backlog with the right tags, linked back to the original message so the context isn't lost, and left a confirmation reply in the thread.",
+    },
   },
   de: {
     pricing: {
@@ -445,6 +486,34 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalHeading: "Ergebnis",
       finalBadge: "Projekt aufgesetzt, Kontext gespeichert",
       finalExplain: "26 Tasks über 3 Sprints, in Reihenfolge gebaut: Datenbank, dann Backend, dann Frontend. 3 davon brauchten einen Selbstkorrektur-Loop, bevor sie beide Prüfungen bestanden. Die vollständige Aufzeichnung von dem, was gebaut wurde und warum, wird am Ende gespeichert, für den nächsten Sprint, und für mich.",
+    },
+    feedbackTriage: {
+      label: "Testen",
+      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
+      title: "Feedback-Triage-Agent",
+      kind: "price",
+      before: "Vorher",
+      beforeText: "Feedback vom Team blieb in einem Chat-Thread liegen, bis jemand sich erinnerte, es in eine Aufgabe zu verwandeln, zu diesem Zeitpunkt war der Kontext, manchmal sogar die Nachricht selbst, verloren.",
+      after: "Jetzt",
+      afterText: "der Agent nimmt neues Feedback auf, sobald es eingeht, liest den ganzen Thread für den Kontext, und wandelt es in eine bewertete Aufgabe auf dem richtigen Board um.",
+      toyName: 'Feedback: "Sortierung übersieht immer wieder dieselbe Brettspielmarke"',
+      toyCond: "Gepostet im Team-Feedback-Kanal, mit 2 Antworten",
+      runLabel: "Agent ausführen",
+      againLabel: "Erneut ausführen",
+      closeLabel: "Schließen",
+      checking: "Thread wird gelesen…",
+      steps: [
+        { label: "Thread lesen", detail: "Ruft die Nachricht und ihre Antworten für den vollen Kontext ab.", price: "3 Nachrichten gelesen" },
+        { label: "Duplikate prüfen", detail: "Durchsucht das Backlog nach einer bereits bestehenden Aufgabe dafür.", price: "Keine Übereinstimmung" },
+        { label: "Klassifizieren & bewerten", detail: "Bewertet Dringlichkeit und Aufwand anhand der eigenen Kriterien des Backlogs.", price: "P2 · ~2 Std. geschätzt" },
+      ],
+      guardHeading: "Angewendeter Guardrail",
+      guards: [
+        "Prüft immer zuerst das Backlog auf eine passende offene Aufgabe und aktualisiert diese, statt ein Duplikat anzulegen.",
+      ],
+      finalHeading: "Ergebnis",
+      finalBadge: "Aufgabe erstellt und verknüpft",
+      finalExplain: "Neue Aufgabe im Backlog mit den richtigen Tags angelegt, zurück zur ursprünglichen Nachricht verlinkt, damit der Kontext nicht verloren geht, und eine Bestätigung im Thread hinterlassen.",
     },
   },
 };
@@ -773,27 +842,7 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "agents in daily production",
       heading: "Agents in production",
       intro: "I take ownership of the agent layer, built from scratch: each one has a single job, a safeguard, a human somewhere in the loop, its own tools through MCP servers I built, and database access controlled with OAuth.",
-      rosterHeading: "All 18, at a glance",
-      roster: [
-        { name: "Review Queue Pricing Agent", does: "Researches market prices for items awaiting review." },
-        { name: "High-Price Audit Agent", does: "Checks newly listed items with a suspicious price against the market." },
-        { name: "Toy Jury Feedback Agent", does: "Turns daily team feedback into tracked tickets." },
-        { name: "Feedback Triage Agent", does: "Turns feedback tickets into rated, actionable tasks." },
-        { name: "Daily Sorting Fix Agent", does: "Turns sorting-quality findings into tested code fixes and opens the PR." },
-        { name: "Ops Error Monitor Agent", does: "Reads production errors, investigates them, and pushes a fix branch." },
-        { name: "Deleted-Items Fix Agent", does: "Analyzes deleted items from the daily audit and pushes pipeline fixes." },
-        { name: "Semantic Layer Sync Agent", does: "Keeps the data warehouse's semantic layer in sync every night and suggests missing metrics." },
-        { name: "Anomaly Resolution Agent", does: "Turns confirmed data anomalies into structured records and opens the fixing PR." },
-        { name: "Database Anomaly Agent", does: "Turns daily database alerts into tracked tasks." },
-        { name: "Agent Dashboard Updater", does: "Refreshes the team's agent dashboard every morning with the latest findings." },
-        { name: "Weekly Drops Slides Agent", does: "Builds the weekly social media slides and publishes them." },
-        { name: "Findings Analyzer Agent", does: "Finds an agent's top root causes from its own history and proposes prompt fixes." },
-        { name: "Findings Refresh Agent", does: "Updates one agent's entry on the team dashboard, on demand." },
-        { name: "Tech Feedback Sync Agent", does: "Syncs feedback threads into their tracking boards and triages status." },
-        { name: "Daily Sorting Validation Agent", does: "Checks the day's pricing results against live market data and publishes a dashboard." },
-        { name: "Review Validation Agent", does: "Re-runs the pricing agent for items missing required research." },
-        { name: "Deleted-Items Audit Agent", does: "Audits items deleted in the last 24 hours and proposes improvements." },
-      ],
+      patternNote: "The other 13 follow the same shape: pick up a task from a Slack message, a Notion board or a schedule, read whatever context they need, do the research or the fix, and write the result back, with a human kept in the loop on anything that matters.",
     },
     impact: {
       heading: "What I can do for your company",
@@ -871,27 +920,7 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "Agenten in täglicher Produktion",
       heading: "Agenten in Produktion",
       intro: "Ich übernehme die Verantwortung für die Agentenschicht, von Grund auf gebaut: jeder mit einer einzigen Aufgabe, einer Sicherheitsvorkehrung, einem Menschen irgendwo im Loop, eigenen Tools über von mir selbst gebaute MCP-Server, und Datenbankzugriff, der über OAuth kontrolliert wird.",
-      rosterHeading: "Alle 18 auf einen Blick",
-      roster: [
-        { name: "Review-Queue-Preisagent", does: "Recherchiert Marktpreise für Artikel, die auf Prüfung warten." },
-        { name: "Hochpreis-Audit-Agent", does: "Prüft neu eingestellte Artikel mit verdächtigem Preis gegen den Markt." },
-        { name: "Toy-Jury-Feedback-Agent", does: "Wandelt tägliches Team-Feedback in verfolgte Tickets um." },
-        { name: "Feedback-Triage-Agent", does: "Wandelt Feedback-Tickets in bewertete, umsetzbare Aufgaben um." },
-        { name: "Sortier-Fix-Agent", does: "Wandelt Befunde zur Sortierqualität in getestete Code-Fixes um und öffnet den PR." },
-        { name: "Ops-Fehlerüberwachungs-Agent", does: "Liest Produktionsfehler, untersucht sie und pusht einen Fix-Branch." },
-        { name: "Gelöschte-Artikel-Fix-Agent", does: "Analysiert gelöschte Artikel aus dem täglichen Audit und pusht Pipeline-Fixes." },
-        { name: "Semantic-Layer-Sync-Agent", does: "Hält die semantische Schicht des Data Warehouse jede Nacht synchron und schlägt fehlende Kennzahlen vor." },
-        { name: "Anomalie-Lösungs-Agent", does: "Wandelt bestätigte Datenanomalien in strukturierte Datensätze um und öffnet den Fix-PR." },
-        { name: "Datenbank-Anomalie-Agent", does: "Wandelt tägliche Datenbank-Alarme in verfolgte Aufgaben um." },
-        { name: "Agent-Dashboard-Updater", does: "Aktualisiert jeden Morgen das Team-Dashboard mit den neuesten Befunden." },
-        { name: "Wochen-Highlights-Slides-Agent", does: "Erstellt die wöchentlichen Social-Media-Folien und veröffentlicht sie." },
-        { name: "Findings-Analyzer-Agent", does: "Findet die Hauptursachen eines Agenten aus dessen eigener Historie und schlägt Prompt-Fixes vor." },
-        { name: "Findings-Refresh-Agent", does: "Aktualisiert auf Anfrage den Eintrag eines Agenten im Team-Dashboard." },
-        { name: "Tech-Feedback-Sync-Agent", does: "Synchronisiert Feedback-Threads mit ihren Tracking-Boards und triagiert den Status." },
-        { name: "Tägliche Sortier-Validierung", does: "Prüft die Preisergebnisse des Tages gegen Live-Marktdaten und veröffentlicht ein Dashboard." },
-        { name: "Review-Validierungs-Agent", does: "Führt den Preisagenten erneut für Artikel ohne erforderliche Recherche aus." },
-        { name: "Gelöschte-Artikel-Audit-Agent", does: "Prüft in den letzten 24 Stunden gelöschte Artikel und schlägt Verbesserungen vor." },
-      ],
+      patternNote: "Die anderen 13 folgen demselben Muster: eine Aufgabe aus einer Slack-Nachricht, einem Notion-Board oder einem Zeitplan aufnehmen, den nötigen Kontext lesen, recherchieren oder den Fix bauen, und das Ergebnis zurückschreiben, mit einem Menschen im Loop bei allem, was zählt.",
     },
     impact: {
       heading: "Was ich für Ihr Unternehmen tun kann",
