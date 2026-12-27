@@ -128,6 +128,7 @@ export interface SiteContent {
     intro: string;
     flowHeading: string;
     flowSteps: { label: string; detail: string }[];
+    examplesHeading: string;
   };
   impact: { heading: string; items: ImpactItem[] };
   projects: {
@@ -843,7 +844,7 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "agents in daily production",
       heading: "Agents in production",
       intro: "I take ownership of the agent layer, built from scratch: each one has a single job, a safeguard, a human somewhere in the loop, its own tools through MCP servers I built, and database access controlled with OAuth.",
-      flowHeading: "The other 13 follow the same shape",
+      flowHeading: "How they all work",
       flowSteps: [
         { label: "Trigger", detail: "A Slack message, a Notion task, or a schedule." },
         { label: "Read context", detail: "Pulls whatever thread, record or history it needs." },
@@ -851,6 +852,7 @@ const content: Record<Lang, SiteContent> = {
         { label: "Write back", detail: "A task, a PR, or a message, with its reasoning." },
         { label: "Human in the loop", detail: "Reviews or approves anything that matters." },
       ],
+      examplesHeading: "A few, in detail",
     },
     impact: {
       heading: "What I can do for your company",
@@ -928,7 +930,7 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "Agenten in täglicher Produktion",
       heading: "Agenten in Produktion",
       intro: "Ich übernehme die Verantwortung für die Agentenschicht, von Grund auf gebaut: jeder mit einer einzigen Aufgabe, einer Sicherheitsvorkehrung, einem Menschen irgendwo im Loop, eigenen Tools über von mir selbst gebaute MCP-Server, und Datenbankzugriff, der über OAuth kontrolliert wird.",
-      flowHeading: "Die anderen 13 folgen demselben Muster",
+      flowHeading: "So funktionieren sie alle",
       flowSteps: [
         { label: "Auslöser", detail: "Eine Slack-Nachricht, eine Notion-Aufgabe oder ein Zeitplan." },
         { label: "Kontext lesen", detail: "Holt sich den Thread, den Datensatz oder die Historie, die es braucht." },
@@ -936,6 +938,7 @@ const content: Record<Lang, SiteContent> = {
         { label: "Zurückschreiben", detail: "Eine Aufgabe, ein PR, oder eine Nachricht, mit der Begründung." },
         { label: "Mensch im Loop", detail: "Prüft oder genehmigt alles, was zählt." },
       ],
+      examplesHeading: "Ein paar davon, im Detail",
     },
     impact: {
       heading: "Was ich für Ihr Unternehmen tun kann",

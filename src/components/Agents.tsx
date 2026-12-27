@@ -23,6 +23,9 @@ export default function Agents() {
           <h2>{t.agents.heading}</h2>
           <p className="lede2">{t.agents.intro}</p>
         </div>
+        <AgentFlow />
+
+        <h3 className="examples-heading">{t.agents.examplesHeading}</h3>
         <div className="agent-grid">
           {agents.map((a) => (
             <article className="agent-card" key={a.name}>
@@ -41,8 +44,6 @@ export default function Agents() {
             </article>
           ))}
         </div>
-
-        <AgentFlow />
       </section>
 
       {openDemo && <DemoModal demoKey={openDemo} onClose={() => setOpenDemo(null)} />}
