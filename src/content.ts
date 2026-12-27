@@ -126,7 +126,8 @@ export interface SiteContent {
     countLabel: string;
     heading: string;
     intro: string;
-    patternNote: string;
+    flowHeading: string;
+    flowSteps: { label: string; detail: string }[];
   };
   impact: { heading: string; items: ImpactItem[] };
   projects: {
@@ -842,7 +843,14 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "agents in daily production",
       heading: "Agents in production",
       intro: "I take ownership of the agent layer, built from scratch: each one has a single job, a safeguard, a human somewhere in the loop, its own tools through MCP servers I built, and database access controlled with OAuth.",
-      patternNote: "The other 13 follow the same shape: pick up a task from a Slack message, a Notion board or a schedule, read whatever context they need, do the research or the fix, and write the result back, with a human kept in the loop on anything that matters.",
+      flowHeading: "The other 13 follow the same shape",
+      flowSteps: [
+        { label: "Trigger", detail: "A Slack message, a Notion task, or a schedule." },
+        { label: "Read context", detail: "Pulls whatever thread, record or history it needs." },
+        { label: "Do the work", detail: "Research, a fix, or a written answer." },
+        { label: "Write back", detail: "A task, a PR, or a message, with its reasoning." },
+        { label: "Human in the loop", detail: "Reviews or approves anything that matters." },
+      ],
     },
     impact: {
       heading: "What I can do for your company",
@@ -920,7 +928,14 @@ const content: Record<Lang, SiteContent> = {
       countLabel: "Agenten in täglicher Produktion",
       heading: "Agenten in Produktion",
       intro: "Ich übernehme die Verantwortung für die Agentenschicht, von Grund auf gebaut: jeder mit einer einzigen Aufgabe, einer Sicherheitsvorkehrung, einem Menschen irgendwo im Loop, eigenen Tools über von mir selbst gebaute MCP-Server, und Datenbankzugriff, der über OAuth kontrolliert wird.",
-      patternNote: "Die anderen 13 folgen demselben Muster: eine Aufgabe aus einer Slack-Nachricht, einem Notion-Board oder einem Zeitplan aufnehmen, den nötigen Kontext lesen, recherchieren oder den Fix bauen, und das Ergebnis zurückschreiben, mit einem Menschen im Loop bei allem, was zählt.",
+      flowHeading: "Die anderen 13 folgen demselben Muster",
+      flowSteps: [
+        { label: "Auslöser", detail: "Eine Slack-Nachricht, eine Notion-Aufgabe oder ein Zeitplan." },
+        { label: "Kontext lesen", detail: "Holt sich den Thread, den Datensatz oder die Historie, die es braucht." },
+        { label: "Arbeit erledigen", detail: "Recherche, ein Fix, oder eine geschriebene Antwort." },
+        { label: "Zurückschreiben", detail: "Eine Aufgabe, ein PR, oder eine Nachricht, mit der Begründung." },
+        { label: "Mensch im Loop", detail: "Prüft oder genehmigt alles, was zählt." },
+      ],
     },
     impact: {
       heading: "Was ich für Ihr Unternehmen tun kann",

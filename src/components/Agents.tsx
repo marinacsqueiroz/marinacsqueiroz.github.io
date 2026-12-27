@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLang } from "../i18n";
 import { getAgents, getDemo, type DemoKey } from "../content";
 import DemoModal from "./DemoModal";
+import AgentFlow from "./AgentFlow";
 
 export default function Agents() {
   const { lang, t } = useLang();
@@ -41,7 +42,7 @@ export default function Agents() {
           ))}
         </div>
 
-        <p className="pattern-note">{t.agents.patternNote}</p>
+        <AgentFlow />
       </section>
 
       {openDemo && <DemoModal demoKey={openDemo} onClose={() => setOpenDemo(null)} />}
