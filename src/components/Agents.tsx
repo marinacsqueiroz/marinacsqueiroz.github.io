@@ -16,7 +16,7 @@ export default function Agents() {
             <span className="eyebrow num">02</span>
           </div>
           <div className="agent-count">
-            <span className="big">04</span>
+            <span className="big">18</span>
             <span className="lbl">{t.agents.countLabel}</span>
           </div>
           <h2>{t.agents.heading}</h2>

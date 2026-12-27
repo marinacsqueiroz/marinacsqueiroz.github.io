@@ -747,12 +747,12 @@ const content: Record<Lang, SiteContent> = {
       ],
     },
     hero: {
-      eyebrow: "DATA & AUTOMATION ENGINEER · BERLIN, GERMANY",
+      eyebrow: "DATA & AI ENGINEER · BERLIN, GERMANY",
       titleLine1: "Data, agents",
       titleLine2: "and",
       titleAccent: "the right way to build them.",
       lede: "I design data architecture, build AI agents that run in production, and ship the pipelines that save teams real time and money, then stay until they work.",
-      roleTag: "Data & Automation Engineer",
+      roleTag: "Data & AI Engineer",
       cta: { email: "Email", linkedin: "LinkedIn", github: "GitHub" },
       facts: {
         location: "Based in Berlin",
@@ -766,7 +766,7 @@ const content: Record<Lang, SiteContent> = {
     agents: {
       countLabel: "agents in daily production",
       heading: "Agents in production",
-      intro: "Responsible for the agent layer, built from scratch: each one has a single job, a safeguard, a human somewhere in the loop, its own tools through MCP servers I built, and database access controlled with OAuth.",
+      intro: "I take ownership of the agent layer, built from scratch: each one has a single job, a safeguard, a human somewhere in the loop, its own tools through MCP servers I built, and database access controlled with OAuth.",
     },
     impact: {
       heading: "What I can do for your company",
@@ -792,7 +792,7 @@ const content: Record<Lang, SiteContent> = {
       heading: "Tools & Technical Skills",
       groups: [
         { label: "Languages & AI", items: ["Python", "TypeScript", "LangGraph", "MCP", "OpenAI / Claude / Hugging Face APIs"] },
-        { label: "Data", items: ["SQL", "dbt", "PostgreSQL (Supabase)", "Airbyte", "ETL/ELT", "Power BI"] },
+        { label: "Data", items: ["SQL", "dbt", "PostgreSQL (Supabase)", "Airbyte", "ETL/ELT"] },
         { label: "Backend & cloud", items: ["Flask", "FastAPI", "GCP Cloud Run", "Azure Functions", "Vercel", "n8n", "GitHub Actions"] },
         { label: "Frontend & ops", items: ["React", "Claude Code", "Linux (SSH, cron, pm2)", "Git"] },
       ],
@@ -824,12 +824,12 @@ const content: Record<Lang, SiteContent> = {
       ],
     },
     hero: {
-      eyebrow: "DATA & AUTOMATION ENGINEER · BERLIN, DEUTSCHLAND",
+      eyebrow: "DATA & AI ENGINEER · BERLIN, DEUTSCHLAND",
       titleLine1: "Daten, Agenten",
       titleLine2: "und",
       titleAccent: "der richtige Weg, sie zu bauen.",
       lede: "Ich entwerfe Datenarchitektur, baue KI-Agenten, die in Produktion laufen, und liefere die Pipelines, die Teams echte Zeit und Geld sparen, und bleibe, bis sie funktionieren.",
-      roleTag: "Data & Automation Engineer",
+      roleTag: "Data & AI Engineer",
       cta: { email: "E-Mail", linkedin: "LinkedIn", github: "GitHub" },
       facts: {
         location: "Ansässig in Berlin",
@@ -843,7 +843,7 @@ const content: Record<Lang, SiteContent> = {
     agents: {
       countLabel: "Agenten in täglicher Produktion",
       heading: "Agenten in Produktion",
-      intro: "Ich bin für die Agentenschicht verantwortlich, von Grund auf gebaut: jeder mit einer einzigen Aufgabe, einer Sicherheitsvorkehrung, einem Menschen irgendwo im Loop, eigenen Tools über von mir selbst gebaute MCP-Server, und Datenbankzugriff, der über OAuth kontrolliert wird.",
+      intro: "Ich übernehme die Verantwortung für die Agentenschicht, von Grund auf gebaut: jeder mit einer einzigen Aufgabe, einer Sicherheitsvorkehrung, einem Menschen irgendwo im Loop, eigenen Tools über von mir selbst gebaute MCP-Server, und Datenbankzugriff, der über OAuth kontrolliert wird.",
     },
     impact: {
       heading: "Was ich für Ihr Unternehmen tun kann",
@@ -869,7 +869,7 @@ const content: Record<Lang, SiteContent> = {
       heading: "Tools & technische Fähigkeiten",
       groups: [
         { label: "Sprachen & KI", items: ["Python", "TypeScript", "LangGraph", "MCP", "OpenAI / Claude / Hugging Face APIs"] },
-        { label: "Daten", items: ["SQL", "dbt", "PostgreSQL (Supabase)", "Airbyte", "ETL/ELT", "Power BI"] },
+        { label: "Daten", items: ["SQL", "dbt", "PostgreSQL (Supabase)", "Airbyte", "ETL/ELT"] },
         { label: "Backend & Cloud", items: ["Flask", "FastAPI", "GCP Cloud Run", "Azure Functions", "Vercel", "n8n", "GitHub Actions"] },
         { label: "Frontend & Betrieb", items: ["React", "Claude Code", "Linux (SSH, cron, pm2)", "Git"] },
       ],
