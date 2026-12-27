@@ -66,7 +66,14 @@ export interface Demo {
   finalExplain: string;
 }
 
-export type DemoKey = "pricing" | "itemReview" | "selfHealing" | "engineering" | "feedbackTriage" | "semanticSync";
+export type DemoKey =
+  | "pricing"
+  | "itemReview"
+  | "selfHealing"
+  | "engineering"
+  | "feedbackTriage"
+  | "semanticSync"
+  | "dashboardUpdate";
 
 export interface PaperSection {
   heading: string;
@@ -196,6 +203,13 @@ const AGENTS: Record<Lang, Agent[]> = {
       safe: "Only registers an anomaly once a person has confirmed the explanation on its task, and only applies changes that add a field or a test on its own; anything else is flagged to a human.",
       demoKey: "semanticSync",
     },
+    {
+      name: "Agent Dashboard Agent",
+      trigger: "Every morning, after the other agents have run",
+      does: "Reads every agent's findings, refreshes the team dashboard, and surfaces what needs a person's attention first.",
+      safe: "Only reads and summarizes, it never resolves a finding itself, every item links straight through to chat with the agent that raised it.",
+      demoKey: "dashboardUpdate",
+    },
   ],
   de: [
     {
@@ -239,6 +253,13 @@ const AGENTS: Record<Lang, Agent[]> = {
       does: "Prüft das Data Warehouse auf Schemaänderungen, überführt bestätigte Datenanomalien in die semantische Schicht und schlägt Kennzahlen vor, die den Dashboards noch fehlen.",
       safe: "Registriert eine Anomalie erst, wenn ein Mensch die Erklärung auf ihrer Aufgabe bestätigt hat, und wendet selbstständig nur Änderungen an, die ein Feld oder einen Test hinzufügen; alles andere geht an einen Menschen.",
       demoKey: "semanticSync",
+    },
+    {
+      name: "Agent-Dashboard-Agent",
+      trigger: "Jeden Morgen, nachdem die anderen Agenten gelaufen sind",
+      does: "Liest die Befunde aller Agenten, aktualisiert das Team-Dashboard und zeigt zuerst, was die Aufmerksamkeit einer Person braucht.",
+      safe: "Liest nur und fasst zusammen, löst nie selbst einen Befund, jeder Eintrag verlinkt direkt zum Chat mit dem Agenten, der ihn gemeldet hat.",
+      demoKey: "dashboardUpdate",
     },
   ],
 };
@@ -417,6 +438,35 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalBadge: "Synced, 1 anomaly resolved, 1 suggestion posted",
       finalExplain: "Posted a summary to the team: the semantic layer is back in sync, the confirmed anomaly is now a structured record excluded from the failing test, 3 models were updated, and one new metric was proposed for a dashboard widget that didn't have one yet.",
     },
+    dashboardUpdate: {
+      label: "Try me",
+      badge: "DEMO · mocked data, for illustration",
+      title: "Agent Dashboard Agent",
+      kind: "price",
+      before: "Before",
+      beforeText: "checking on 18 agents meant opening 18 different places, and a finding that needed attention could sit unseen for days.",
+      after: "Now",
+      afterText: "every morning, the agent reads every other agent's findings, rolls them up into one dashboard, and puts the most urgent one at the top.",
+      toyName: "Daily refresh: ToysReloved Agent Dashboard",
+      toyCond: "Last updated 24 hours ago · 18 agents tracked",
+      runLabel: "Run the agent",
+      againLabel: "Run again",
+      closeLabel: "Close",
+      checking: "Reading findings…",
+      steps: [
+        { label: "Query findings", detail: "Reads every agent's findings from the last 24 hours.", price: "18 agents checked" },
+        { label: "Roll up status", detail: "Totals what's running fine, what failed, and what's still open.", price: "0 failed · 2 open" },
+        { label: "Rank by severity", detail: "Sorts new findings high to low, so the most urgent sits at the top.", price: "1 high severity" },
+        { label: "Publish dashboard", detail: "Updates the shared dashboard with the latest counts and findings.", price: "Updated 06:47" },
+      ],
+      guardHeading: "Guardrail applied",
+      guards: [
+        "Never resolves or changes a finding itself, every item links straight through to a chat with the agent that raised it.",
+      ],
+      finalHeading: "Outcome",
+      finalBadge: "Dashboard updated, 1 item needs attention",
+      finalExplain: "Refreshed the dashboard with the latest findings from all 18 agents: no failures, 2 items still open, and one high-severity finding, an overpriced listing, flagged at the top for review.",
+    },
   },
   de: {
     pricing: {
@@ -588,6 +638,35 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalHeading: "Ergebnis",
       finalBadge: "Synchronisiert, 1 Anomalie gelöst, 1 Vorschlag gepostet",
       finalExplain: "Zusammenfassung ans Team gepostet: die semantische Schicht ist wieder synchron, die bestätigte Anomalie ist jetzt ein strukturierter Datensatz, ausgeschlossen vom fehlschlagenden Test, 3 Modelle wurden aktualisiert, und eine neue Kennzahl wurde für ein Dashboard-Widget vorgeschlagen, das noch keine hatte.",
+    },
+    dashboardUpdate: {
+      label: "Testen",
+      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
+      title: "Agent-Dashboard-Agent",
+      kind: "price",
+      before: "Vorher",
+      beforeText: "18 Agenten zu prüfen bedeutete, 18 verschiedene Orte zu öffnen, und ein Befund, der Aufmerksamkeit brauchte, konnte tagelang unbemerkt liegen bleiben.",
+      after: "Jetzt",
+      afterText: "jeden Morgen liest der Agent die Befunde aller anderen Agenten, fasst sie in einem Dashboard zusammen und setzt den dringendsten ganz nach oben.",
+      toyName: "Tägliche Aktualisierung: ToysReloved Agent-Dashboard",
+      toyCond: "Zuletzt vor 24 Stunden aktualisiert · 18 Agenten erfasst",
+      runLabel: "Agent ausführen",
+      againLabel: "Erneut ausführen",
+      closeLabel: "Schließen",
+      checking: "Befunde werden gelesen…",
+      steps: [
+        { label: "Befunde abfragen", detail: "Liest die Befunde aller Agenten der letzten 24 Stunden.", price: "18 Agenten geprüft" },
+        { label: "Status zusammenfassen", detail: "Zählt zusammen, was fehlerfrei läuft, was fehlgeschlagen ist und was noch offen ist.", price: "0 fehlgeschlagen · 2 offen" },
+        { label: "Nach Dringlichkeit sortieren", detail: "Sortiert neue Befunde von hoch nach niedrig, sodass der dringendste oben steht.", price: "1 hohe Dringlichkeit" },
+        { label: "Dashboard veröffentlichen", detail: "Aktualisiert das gemeinsame Dashboard mit den neuesten Zahlen und Befunden.", price: "Aktualisiert 06:47" },
+      ],
+      guardHeading: "Angewendeter Guardrail",
+      guards: [
+        "Löst oder ändert nie selbst einen Befund, jeder Eintrag verlinkt direkt zum Chat mit dem Agenten, der ihn gemeldet hat.",
+      ],
+      finalHeading: "Ergebnis",
+      finalBadge: "Dashboard aktualisiert, 1 Eintrag braucht Aufmerksamkeit",
+      finalExplain: "Dashboard mit den neuesten Befunden aller 18 Agenten aktualisiert: keine Fehlschläge, 2 Einträge noch offen, und ein Befund mit hoher Dringlichkeit, ein überteuertes Angebot, ganz oben zur Prüfung markiert.",
     },
   },
 };
