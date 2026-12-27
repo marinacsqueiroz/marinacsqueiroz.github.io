@@ -86,7 +86,7 @@ export interface Paper {
   sections: PaperSection[];
 }
 
-export type ProjectCover = "thesis" | "hepatitis" | "ecommerce" | "forecast";
+export type ProjectCover = "thesis" | "hepatitis" | "ecommerce" | "forecast" | "dashboard";
 
 export interface Project {
   title: string;
@@ -772,6 +772,34 @@ const PROJECTS: Record<Lang, Project[]> = {
         ],
       },
     },
+    {
+      title: "Agent Dashboard",
+      logo: "AD",
+      cover: "dashboard",
+      private: true,
+      paperLabel: "See details ↗",
+      description: "A single dashboard that rolls up what all 18 agents did, what's still running fine, and what needs a person's attention first, with a chat straight into any specific finding.",
+      badges: ["Notion", "Slack", "Claude", "Artifacts"],
+      paper: {
+        title: "Agent Dashboard",
+        sections: [
+          {
+            heading: "What it is",
+            text: "A live dashboard that answers one question every morning: of 18 agents running daily, what actually needs me? It filters by agent type, shows each agent's last run and open findings, and puts every new finding in one of two queues, resolved automatically or waiting for a person, ranked by severity so the most urgent is always on top.",
+          },
+          {
+            heading: "How it works",
+            list: [
+              "An agent refreshes it every morning by querying every other agent's own findings log, so the dashboard is never more than a day stale.",
+              "Each finding carries a severity and a status (needs attention, in progress, monitoring, resolved), so the view can answer \"what's actually on fire\" instead of just listing everything.",
+              "Every finding links to a chat with the specific agent that raised it, so following up means asking a question, not digging through logs.",
+              "The dashboard itself only reads and summarizes; it never resolves a finding or changes anything on its own.",
+            ],
+          },
+          { heading: "Stack", badges: ["Notion", "Slack", "Claude", "Artifacts"] },
+        ],
+      },
+    },
   ],
   de: [
     {
@@ -922,6 +950,34 @@ const PROJECTS: Record<Lang, Project[]> = {
             text: "Ein KI-Agent bringt mit Prozess mehr als mit losen Prompts. Den Unterschied machte das Task-Board mit verpflichtender Validierung, automatisierten Tests bei jeder Auslieferung und Ehrlichkeit darüber, was nicht überprüft werden konnte. Die Rollenteilung half ebenfalls: der Agent macht die vollständige, wiederholbare Prüfung, und die Person macht einen letzten, fokussierten Doppelcheck auf das, was sich nur im echten Produkt zeigt, so muss die Person die Probleme nicht finden, sondern nur bestätigen, dass der Ablauf so funktioniert, wie sie es will.",
           },
           { heading: "Stack", badges: ["Next.js", "TypeScript", "Tailwind", "Supabase", "Postgres", "RLS", "Edge Functions", "Vercel", "Playwright", "Vitest", "GitHub Actions", "Notion", "Claude Code"] },
+        ],
+      },
+    },
+    {
+      title: "Agenten-Dashboard",
+      logo: "AD",
+      cover: "dashboard",
+      private: true,
+      paperLabel: "Details ansehen ↗",
+      description: "Ein einziges Dashboard, das zusammenfasst, was alle 18 Agenten getan haben, was fehlerfrei läuft und was zuerst die Aufmerksamkeit einer Person braucht, mit Chat direkt in jeden einzelnen Befund.",
+      badges: ["Notion", "Slack", "Claude", "Artifacts"],
+      paper: {
+        title: "Agenten-Dashboard",
+        sections: [
+          {
+            heading: "Was es ist",
+            text: "Ein lebendiges Dashboard, das jeden Morgen eine Frage beantwortet: von 18 täglich laufenden Agenten, was braucht mich wirklich? Es filtert nach Agententyp, zeigt den letzten Lauf und offene Befunde jedes Agenten, und ordnet jeden neuen Befund einer von zwei Warteschlangen zu, automatisch gelöst oder wartet auf eine Person, sortiert nach Dringlichkeit, sodass der dringendste immer oben steht.",
+          },
+          {
+            heading: "Wie es funktioniert",
+            list: [
+              "Ein Agent aktualisiert es jeden Morgen, indem er das eigene Befundprotokoll jedes anderen Agenten abfragt, sodass das Dashboard nie älter als einen Tag ist.",
+              "Jeder Befund trägt eine Dringlichkeit und einen Status (braucht Aufmerksamkeit, in Bearbeitung, wird beobachtet, gelöst), damit die Ansicht beantwortet, was wirklich brennt, statt nur alles aufzulisten.",
+              "Jeder Befund verlinkt zum Chat mit dem konkreten Agenten, der ihn gemeldet hat, sodass eine Nachfrage bedeutet, eine Frage zu stellen, statt Logs zu durchsuchen.",
+              "Das Dashboard selbst liest nur und fasst zusammen, es löst oder ändert nie selbstständig etwas.",
+            ],
+          },
+          { heading: "Stack", badges: ["Notion", "Slack", "Claude", "Artifacts"] },
         ],
       },
     },

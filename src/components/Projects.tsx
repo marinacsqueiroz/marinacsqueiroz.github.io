@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useLang } from "../i18n";
 import { getProjects, type Paper } from "../content";
-import { ThesisCover, HepatitisCover, EcommerceCover, ForecastCover } from "./ProjectCovers";
+import { ThesisCover, HepatitisCover, EcommerceCover, ForecastCover, DashboardCover } from "./ProjectCovers";
 import PaperModal from "./PaperModal";
 import governanceCoverImg from "../assets/governance-cover.png";
 import marktzeitHeroImg from "../assets/marktzeit-hero.webp";
@@ -11,6 +11,7 @@ const COVERS = {
   hepatitis: HepatitisCover,
   ecommerce: EcommerceCover,
   forecast: ForecastCover,
+  dashboard: DashboardCover,
 };
 
 const IMG_SRC = {

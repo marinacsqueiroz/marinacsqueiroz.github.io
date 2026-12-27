@@ -253,3 +253,69 @@ export function GovernanceCover() {
     </svg>
   );
 }
+
+export function DashboardCover() {
+  return (
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 560" fontFamily="DejaVu Sans Mono, monospace">
+      <defs>
+        <linearGradient id="dbbg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#14382c" /><stop offset="1" stopColor="#0c1f19" />
+        </linearGradient>
+      </defs>
+      <rect width="1400" height="560" rx="28" fill="url(#dbbg)" />
+      <rect x="50" y="40" width="1300" height="64" rx="16" fill="#1f5a45" stroke="#6fdcae" strokeWidth="2" />
+      <text x="80" y="78" fontSize="24" fill="#c9f5e2" fontWeight="bold">Agent Dashboard</text>
+      <text x="1320" y="78" textAnchor="end" fontSize="16" fill="#9fd9c0">Updated daily, 18 agents</text>
+
+      <g fontSize="22" fontWeight="bold">
+        <rect x="50" y="124" width="300" height="90" rx="12" fill="#0f2a21" stroke="#2c6b53" strokeWidth="2" />
+        <text x="200" y="168" textAnchor="middle" fill="#c9f5e2">18</text>
+        <text x="200" y="196" textAnchor="middle" fontSize="14" fontWeight="normal" fill="#9fd9c0">Total agents</text>
+
+        <rect x="366" y="124" width="300" height="90" rx="12" fill="#0f2a21" stroke="#2c6b53" strokeWidth="2" />
+        <text x="516" y="168" textAnchor="middle" fill="#6fdcae">18</text>
+        <text x="516" y="196" textAnchor="middle" fontSize="14" fontWeight="normal" fill="#9fd9c0">Running OK</text>
+
+        <rect x="682" y="124" width="300" height="90" rx="12" fill="#0f2a21" stroke="#2c6b53" strokeWidth="2" />
+        <text x="832" y="168" textAnchor="middle" fill="#c9f5e2">0</text>
+        <text x="832" y="196" textAnchor="middle" fontSize="14" fontWeight="normal" fill="#9fd9c0">Failed recently</text>
+
+        <rect x="998" y="124" width="352" height="90" rx="12" fill="#1f5a45" stroke="#6fdcae" strokeWidth="2" />
+        <text x="1174" y="168" textAnchor="middle" fill="#f3c969">1</text>
+        <text x="1174" y="196" textAnchor="middle" fontSize="14" fontWeight="normal" fill="#c9f5e2">Needs attention</text>
+      </g>
+
+      <text x="50" y="254" fontSize="16" fill="#9fd9c0" letterSpacing="2">AGENTS</text>
+
+      <g>
+        <rect x="50" y="270" width="640" height="110" rx="12" fill="#0f2a21" stroke="#2c6b53" strokeWidth="2" />
+        <text x="76" y="300" fontSize="17" fill="#c9f5e2" fontWeight="bold">Price Audit, Activated Products</text>
+        <rect x="76" y="312" width="70" height="20" rx="10" fill="#123020" stroke="#4fb58b" strokeWidth="1" />
+        <text x="111" y="326" fontSize="11" textAnchor="middle" fill="#9fd9c0">AUDIT</text>
+        <circle cx="630" cy="300" r="5" fill="#6fdcae" />
+        <text x="76" y="352" fontSize="13" fill="#9fd9c0">Needs attention: 1</text>
+        <rect x="76" y="360" width="110" height="20" rx="10" fill="none" stroke="#2f6b4d" strokeWidth="1" />
+        <text x="131" y="374" fontSize="11" textAnchor="middle" fill="#9fd9c0">Chat with agent</text>
+
+        <rect x="710" y="270" width="640" height="110" rx="12" fill="#0f2a21" stroke="#2c6b53" strokeWidth="2" />
+        <text x="736" y="300" fontSize="17" fill="#c9f5e2" fontWeight="bold">Feedback Triage</text>
+        <rect x="736" y="312" width="70" height="20" rx="10" fill="#123020" stroke="#4fb58b" strokeWidth="1" />
+        <text x="771" y="326" fontSize="11" textAnchor="middle" fill="#9fd9c0">AUDIT</text>
+        <circle cx="1290" cy="300" r="5" fill="#6fdcae" />
+        <text x="736" y="352" fontSize="13" fill="#9fd9c0">Needs attention: 0</text>
+        <rect x="736" y="360" width="110" height="20" rx="10" fill="none" stroke="#2f6b4d" strokeWidth="1" />
+        <text x="791" y="374" fontSize="11" textAnchor="middle" fill="#9fd9c0">Chat with agent</text>
+      </g>
+
+      <g>
+        <rect x="50" y="398" width="1300" height="110" rx="12" fill="#1f5a45" stroke="#6fdcae" strokeWidth="2" />
+        <circle cx="80" cy="424" r="5" fill="#f3c969" />
+        <text x="100" y="430" fontSize="15" fill="#f3c969" fontWeight="bold">HIGH</text>
+        <text x="80" y="456" fontSize="17" fill="#eafaf3" fontWeight="bold">Overpriced listing, item set above market price</text>
+        <text x="80" y="480" fontSize="13" fill="#9fd9c0">Price Audit, Activated Products · flagged today</text>
+        <rect x="80" y="488" width="110" height="20" rx="10" fill="none" stroke="#8be3ba" strokeWidth="1" />
+        <text x="135" y="502" fontSize="11" textAnchor="middle" fill="#c9f5e2">Chat with agent</text>
+      </g>
+    </svg>
+  );
+}
