@@ -66,7 +66,7 @@ export interface Demo {
   finalExplain: string;
 }
 
-export type DemoKey = "pricing" | "itemReview" | "selfHealing" | "engineering" | "feedbackTriage";
+export type DemoKey = "pricing" | "itemReview" | "selfHealing" | "engineering" | "feedbackTriage" | "semanticSync";
 
 export interface PaperSection {
   heading: string;
@@ -189,6 +189,13 @@ const AGENTS: Record<Lang, Agent[]> = {
       safe: "Checks for a matching open task first, so the same issue never gets filed twice.",
       demoKey: "feedbackTriage",
     },
+    {
+      name: "Semantic Layer Agent",
+      trigger: "Every night, after the day's data loads",
+      does: "Checks the warehouse for schema changes, keeps the semantic layer in sync, and suggests metrics the dashboards are still missing.",
+      safe: "Only applies changes that add a field or a test on its own; anything that could break an existing metric is flagged to a human instead.",
+      demoKey: "semanticSync",
+    },
   ],
   de: [
     {
@@ -225,6 +232,13 @@ const AGENTS: Record<Lang, Agent[]> = {
       does: "Liest ein Stück Feedback und wandelt es in eine bewertete, umsetzbare Aufgabe auf dem richtigen Board um.",
       safe: "Prüft zuerst auf eine passende offene Aufgabe, damit dasselbe Problem nie doppelt angelegt wird.",
       demoKey: "feedbackTriage",
+    },
+    {
+      name: "Semantic-Layer-Agent",
+      trigger: "Jede Nacht, nach dem Laden der Tagesdaten",
+      does: "Prüft das Data Warehouse auf Schemaänderungen, hält die semantische Schicht synchron und schlägt Kennzahlen vor, die den Dashboards noch fehlen.",
+      safe: "Wendet selbstständig nur Änderungen an, die ein Feld oder einen Test hinzufügen; alles, was eine bestehende Kennzahl brechen könnte, geht an einen Menschen.",
+      demoKey: "semanticSync",
     },
   ],
 };
@@ -374,6 +388,34 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalBadge: "Task created and linked",
       finalExplain: "Opened a new task on the backlog with the right tags, linked back to the original message so the context isn't lost, and left a confirmation reply in the thread.",
     },
+    semanticSync: {
+      label: "Try me",
+      badge: "DEMO · mocked data, for illustration",
+      title: "Semantic Layer Agent",
+      kind: "price",
+      before: "Before",
+      beforeText: "the semantic layer drifted from the warehouse underneath it, dashboards broke quietly, and missing metrics only surfaced when someone went looking for one that wasn't there.",
+      after: "Now",
+      afterText: "every night, the agent compares the warehouse schema to yesterday's snapshot, updates the semantic layer to match, and checks the dashboards for metrics they don't have yet.",
+      toyName: "Nightly run: warehouse schema vs. semantic layer",
+      toyCond: "Last synced 24 hours ago",
+      runLabel: "Run the agent",
+      againLabel: "Run again",
+      closeLabel: "Close",
+      checking: "Comparing schemas…",
+      steps: [
+        { label: "Scan schemas", detail: "Compares the warehouse's tables against yesterday's snapshot.", price: "2 new columns found" },
+        { label: "Sync semantic layer", detail: "Adds the new fields to the semantic models and updates their tests.", price: "3 models updated" },
+        { label: "Suggest new metrics", detail: "Checks the active dashboards for widgets with no matching metric yet.", price: "1 metric proposed" },
+      ],
+      guardHeading: "Guardrail applied",
+      guards: [
+        "Only applies changes that add a field or a test on its own; anything that would remove or rename an existing metric is flagged to a human instead.",
+      ],
+      finalHeading: "Outcome",
+      finalBadge: "Synced, 1 suggestion posted",
+      finalExplain: "Posted a summary to the team: the semantic layer is back in sync, 3 models were updated, and one new metric was proposed for a dashboard widget that didn't have one yet.",
+    },
   },
   de: {
     pricing: {
@@ -516,6 +558,34 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalHeading: "Ergebnis",
       finalBadge: "Aufgabe erstellt und verknüpft",
       finalExplain: "Neue Aufgabe im Backlog mit den richtigen Tags angelegt, zurück zur ursprünglichen Nachricht verlinkt, damit der Kontext nicht verloren geht, und eine Bestätigung im Thread hinterlassen.",
+    },
+    semanticSync: {
+      label: "Testen",
+      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
+      title: "Semantic-Layer-Agent",
+      kind: "price",
+      before: "Vorher",
+      beforeText: "die semantische Schicht driftete vom darunterliegenden Data Warehouse ab, Dashboards brachen still und leise, und fehlende Kennzahlen fielen erst auf, wenn jemand nach einer suchte, die es nicht gab.",
+      after: "Jetzt",
+      afterText: "jede Nacht vergleicht der Agent das Warehouse-Schema mit dem Snapshot von gestern, bringt die semantische Schicht auf den neuesten Stand und prüft die Dashboards auf Kennzahlen, die ihnen noch fehlen.",
+      toyName: "Nächtlicher Lauf: Warehouse-Schema vs. semantische Schicht",
+      toyCond: "Zuletzt vor 24 Stunden synchronisiert",
+      runLabel: "Agent ausführen",
+      againLabel: "Erneut ausführen",
+      closeLabel: "Schließen",
+      checking: "Schemas werden verglichen…",
+      steps: [
+        { label: "Schemas scannen", detail: "Vergleicht die Tabellen des Warehouse mit dem Snapshot von gestern.", price: "2 neue Spalten gefunden" },
+        { label: "Semantische Schicht syncen", detail: "Fügt die neuen Felder zu den semantischen Modellen hinzu und aktualisiert deren Tests.", price: "3 Modelle aktualisiert" },
+        { label: "Neue Kennzahlen vorschlagen", detail: "Prüft die aktiven Dashboards auf Widgets ohne passende Kennzahl.", price: "1 Kennzahl vorgeschlagen" },
+      ],
+      guardHeading: "Angewendeter Guardrail",
+      guards: [
+        "Wendet selbstständig nur Änderungen an, die ein Feld oder einen Test hinzufügen; alles, was eine bestehende Kennzahl entfernen oder umbenennen würde, geht an einen Menschen.",
+      ],
+      finalHeading: "Ergebnis",
+      finalBadge: "Synchronisiert, 1 Vorschlag gepostet",
+      finalExplain: "Zusammenfassung ans Team gepostet: die semantische Schicht ist wieder synchron, 3 Modelle wurden aktualisiert, und eine neue Kennzahl wurde für ein Dashboard-Widget vorgeschlagen, das noch keine hatte.",
     },
   },
 };
