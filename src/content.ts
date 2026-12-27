@@ -72,8 +72,7 @@ export type DemoKey =
   | "selfHealing"
   | "engineering"
   | "feedbackTriage"
-  | "semanticSync"
-  | "dashboardUpdate";
+  | "semanticSync";
 
 export interface PaperSection {
   heading: string;
@@ -203,13 +202,6 @@ const AGENTS: Record<Lang, Agent[]> = {
       safe: "Only registers an anomaly once a person has confirmed the explanation on its task, and only applies changes that add a field or a test on its own; anything else is flagged to a human.",
       demoKey: "semanticSync",
     },
-    {
-      name: "Agent Dashboard Agent",
-      trigger: "Every morning, after the other agents have run",
-      does: "Reads every agent's findings, refreshes the team dashboard, and surfaces what needs a person's attention first.",
-      safe: "Only reads and summarizes, it never resolves a finding itself, every item links straight through to chat with the agent that raised it.",
-      demoKey: "dashboardUpdate",
-    },
   ],
   de: [
     {
@@ -253,13 +245,6 @@ const AGENTS: Record<Lang, Agent[]> = {
       does: "Prüft das Data Warehouse auf Schemaänderungen, überführt bestätigte Datenanomalien in die semantische Schicht und schlägt Kennzahlen vor, die den Dashboards noch fehlen.",
       safe: "Registriert eine Anomalie erst, wenn ein Mensch die Erklärung auf ihrer Aufgabe bestätigt hat, und wendet selbstständig nur Änderungen an, die ein Feld oder einen Test hinzufügen; alles andere geht an einen Menschen.",
       demoKey: "semanticSync",
-    },
-    {
-      name: "Agent-Dashboard-Agent",
-      trigger: "Jeden Morgen, nachdem die anderen Agenten gelaufen sind",
-      does: "Liest die Befunde aller Agenten, aktualisiert das Team-Dashboard und zeigt zuerst, was die Aufmerksamkeit einer Person braucht.",
-      safe: "Liest nur und fasst zusammen, löst nie selbst einen Befund, jeder Eintrag verlinkt direkt zum Chat mit dem Agenten, der ihn gemeldet hat.",
-      demoKey: "dashboardUpdate",
     },
   ],
 };
@@ -438,35 +423,6 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalBadge: "Synced, 1 anomaly resolved, 1 suggestion posted",
       finalExplain: "Posted a summary to the team: the semantic layer is back in sync, the confirmed anomaly is now a structured record excluded from the failing test, 3 models were updated, and one new metric was proposed for a dashboard widget that didn't have one yet.",
     },
-    dashboardUpdate: {
-      label: "Try me",
-      badge: "DEMO · mocked data, for illustration",
-      title: "Agent Dashboard Agent",
-      kind: "price",
-      before: "Before",
-      beforeText: "checking on 18 agents meant opening 18 different places, and a finding that needed attention could sit unseen for days.",
-      after: "Now",
-      afterText: "every morning, the agent reads every other agent's findings, rolls them up into one dashboard, and puts the most urgent one at the top.",
-      toyName: "Daily refresh: ToysReloved Agent Dashboard",
-      toyCond: "Last updated 24 hours ago · 18 agents tracked",
-      runLabel: "Run the agent",
-      againLabel: "Run again",
-      closeLabel: "Close",
-      checking: "Reading findings…",
-      steps: [
-        { label: "Query findings", detail: "Reads every agent's findings from the last 24 hours.", price: "18 agents checked" },
-        { label: "Roll up status", detail: "Totals what's running fine, what failed, and what's still open.", price: "0 failed · 2 open" },
-        { label: "Rank by severity", detail: "Sorts new findings high to low, so the most urgent sits at the top.", price: "1 high severity" },
-        { label: "Publish dashboard", detail: "Updates the shared dashboard with the latest counts and findings.", price: "Updated 06:47" },
-      ],
-      guardHeading: "Guardrail applied",
-      guards: [
-        "Never resolves or changes a finding itself, every item links straight through to a chat with the agent that raised it.",
-      ],
-      finalHeading: "Outcome",
-      finalBadge: "Dashboard updated, 1 item needs attention",
-      finalExplain: "Refreshed the dashboard with the latest findings from all 18 agents: no failures, 2 items still open, and one high-severity finding, an overpriced listing, flagged at the top for review.",
-    },
   },
   de: {
     pricing: {
@@ -639,35 +595,6 @@ const DEMO: Record<Lang, Record<DemoKey, Demo>> = {
       finalBadge: "Synchronisiert, 1 Anomalie gelöst, 1 Vorschlag gepostet",
       finalExplain: "Zusammenfassung ans Team gepostet: die semantische Schicht ist wieder synchron, die bestätigte Anomalie ist jetzt ein strukturierter Datensatz, ausgeschlossen vom fehlschlagenden Test, 3 Modelle wurden aktualisiert, und eine neue Kennzahl wurde für ein Dashboard-Widget vorgeschlagen, das noch keine hatte.",
     },
-    dashboardUpdate: {
-      label: "Testen",
-      badge: "DEMO · fiktive Daten, nur zur Veranschaulichung",
-      title: "Agent-Dashboard-Agent",
-      kind: "price",
-      before: "Vorher",
-      beforeText: "18 Agenten zu prüfen bedeutete, 18 verschiedene Orte zu öffnen, und ein Befund, der Aufmerksamkeit brauchte, konnte tagelang unbemerkt liegen bleiben.",
-      after: "Jetzt",
-      afterText: "jeden Morgen liest der Agent die Befunde aller anderen Agenten, fasst sie in einem Dashboard zusammen und setzt den dringendsten ganz nach oben.",
-      toyName: "Tägliche Aktualisierung: ToysReloved Agent-Dashboard",
-      toyCond: "Zuletzt vor 24 Stunden aktualisiert · 18 Agenten erfasst",
-      runLabel: "Agent ausführen",
-      againLabel: "Erneut ausführen",
-      closeLabel: "Schließen",
-      checking: "Befunde werden gelesen…",
-      steps: [
-        { label: "Befunde abfragen", detail: "Liest die Befunde aller Agenten der letzten 24 Stunden.", price: "18 Agenten geprüft" },
-        { label: "Status zusammenfassen", detail: "Zählt zusammen, was fehlerfrei läuft, was fehlgeschlagen ist und was noch offen ist.", price: "0 fehlgeschlagen · 2 offen" },
-        { label: "Nach Dringlichkeit sortieren", detail: "Sortiert neue Befunde von hoch nach niedrig, sodass der dringendste oben steht.", price: "1 hohe Dringlichkeit" },
-        { label: "Dashboard veröffentlichen", detail: "Aktualisiert das gemeinsame Dashboard mit den neuesten Zahlen und Befunden.", price: "Aktualisiert 06:47" },
-      ],
-      guardHeading: "Angewendeter Guardrail",
-      guards: [
-        "Löst oder ändert nie selbst einen Befund, jeder Eintrag verlinkt direkt zum Chat mit dem Agenten, der ihn gemeldet hat.",
-      ],
-      finalHeading: "Ergebnis",
-      finalBadge: "Dashboard aktualisiert, 1 Eintrag braucht Aufmerksamkeit",
-      finalExplain: "Dashboard mit den neuesten Befunden aller 18 Agenten aktualisiert: keine Fehlschläge, 2 Einträge noch offen, und ein Befund mit hoher Dringlichkeit, ein überteuertes Angebot, ganz oben zur Prüfung markiert.",
-    },
   },
 };
 
@@ -738,12 +665,35 @@ const PROJECTS: Record<Lang, Project[]> = {
       github: "https://github.com/marinacsqueiroz/DataAnalysisWithTree",
     },
     {
-      title: "Claude Skill Governance",
+      title: "Agent & Skill Governance",
       logo: "CS",
       imgSrc: "governance",
-      description: "Governance for team Claude Skills: every skill has a declared owner, a tamper-proof CI guard blocks PRs that touch someone else's skill, and valid same-owner PRs auto-merge without waiting on review. Three meta-skills let Claude itself create, edit and import skills, from idea to PR.",
+      description: "Governance for a shared workspace of Claude skills, scheduled agents and project instructions: every item has a declared owner, a tamper-proof CI guard blocks PRs that touch someone else's item, and valid same-owner PRs auto-merge without waiting on review.",
       badges: ["Claude Skills", "GitHub Actions", "PowerShell", "Python", "CI/CD"],
       github: "https://github.com/marinacsqueiroz/claude-skills",
+      paperLabel: "See details ↗",
+      paper: {
+        title: "Agent & Skill Governance",
+        sections: [
+          {
+            heading: "What it is",
+            text: "A shared workspace with three areas: skills Claude uses in chat, agents that run on a schedule, and the custom instructions for a Claude project. Every item is a folder with a main file naming its owner, so anyone can add a new skill, agent or project without stepping on someone else's work.",
+          },
+          {
+            heading: "How it works",
+            list: [
+              "Everyone can create. A new item's creator becomes its owner, declared right in the item's own file, so no one can create something in someone else's name.",
+              "Nobody changes what isn't theirs. A CI guard reads the list of changed files through the GitHub API and blocks any PR that touches an item it doesn't own, using a workflow trigger that runs the guard from the protected branch, not from the PR, so a PR can't edit its own guard.",
+              "A PR that only touches the owner's own items and passes validation merges itself automatically, no one has to wait on review for routine changes.",
+              "The guard has its own regression test, since it's the actual security boundary of the repo, and a branch ruleset blocks force-pushes and requires the checks to pass before anything reaches the main branch.",
+            ],
+          },
+          {
+            heading: "Stack",
+            badges: ["Claude Skills", "GitHub Actions", "PowerShell", "Python", "CI/CD"],
+          },
+        ],
+      },
     },
     {
       title: "E-commerce Data Platform",
@@ -868,12 +818,35 @@ const PROJECTS: Record<Lang, Project[]> = {
       github: "https://github.com/marinacsqueiroz/DataAnalysisWithTree",
     },
     {
-      title: "Claude Skill Governance",
+      title: "Agenten- & Skill-Governance",
       logo: "CS",
       imgSrc: "governance",
-      description: "Governance für Team-Claude-Skills: jede Skill hat eine:n festgelegte:n Besitzer:in, ein manipulationssicherer CI-Guard blockiert PRs, die die Skill einer anderen Person berühren, und gültige PRs vom eigenen Besitzer werden ohne Wartezeit auf Review automatisch gemergt. Drei Meta-Skills lassen Claude selbst Skills erstellen, bearbeiten und importieren, von der Idee bis zum PR.",
+      description: "Governance für einen gemeinsamen Workspace aus Claude Skills, geplanten Agenten und Projekt-Instruktionen: jedes Element hat eine:n festgelegte:n Besitzer:in, ein manipulationssicherer CI-Guard blockiert PRs, die ein fremdes Element berühren, und gültige PRs vom eigenen Besitzer werden ohne Wartezeit auf Review automatisch gemergt.",
       badges: ["Claude Skills", "GitHub Actions", "PowerShell", "Python", "CI/CD"],
       github: "https://github.com/marinacsqueiroz/claude-skills",
+      paperLabel: "Details ansehen ↗",
+      paper: {
+        title: "Agenten- & Skill-Governance",
+        sections: [
+          {
+            heading: "Was es ist",
+            text: "Ein gemeinsamer Workspace mit drei Bereichen: Skills, die Claude im Chat nutzt, Agenten, die nach Zeitplan laufen, und die individuellen Instruktionen für ein Claude-Projekt. Jedes Element ist ein Ordner mit einer Hauptdatei, die seine:n Besitzer:in nennt, sodass jede:r eine neue Skill, einen Agenten oder ein Projekt hinzufügen kann, ohne jemand anderem ins Gehege zu kommen.",
+          },
+          {
+            heading: "Wie es funktioniert",
+            list: [
+              "Jede:r kann erstellen. Wer ein neues Element anlegt, wird dessen Besitzer:in, direkt in der eigenen Datei des Elements festgelegt, sodass niemand etwas im Namen einer anderen Person anlegen kann.",
+              "Niemand ändert, was nicht ihm oder ihr gehört. Ein CI-Guard liest die Liste der geänderten Dateien über die GitHub-API und blockiert jeden PR, der ein Element berührt, das er nicht besitzt, über einen Workflow-Trigger, der den Guard vom geschützten Branch aus ausführt, nicht aus dem PR, sodass ein PR nicht seinen eigenen Guard verändern kann.",
+              "Ein PR, der nur die eigenen Elemente berührt und die Validierung besteht, merged sich selbst automatisch, niemand muss für Routineänderungen auf ein Review warten.",
+              "Der Guard hat einen eigenen Regressionstest, da er die eigentliche Sicherheitsgrenze des Repos ist, und ein Branch-Ruleset blockiert Force-Pushes und verlangt bestandene Checks, bevor etwas den Main-Branch erreicht.",
+            ],
+          },
+          {
+            heading: "Stack",
+            badges: ["Claude Skills", "GitHub Actions", "PowerShell", "Python", "CI/CD"],
+          },
+        ],
+      },
     },
     {
       title: "E-Commerce-Datenplattform",
