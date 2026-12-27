@@ -20,3 +20,6 @@ yarn-error.log*
 .vscode/*
 !.vscode/extensions.json
 *.tsbuildinfo
+
+# internal agent worktrees (not part of the site)
+.claude/
